@@ -92,11 +92,27 @@ namespace UniqueWeaponsUnbound
 
             // Add the customizing pawn's name data for ANYPAWN_* grammar rules,
             // enabling possessive name patterns like "Kira's Gold Rifle"
-            foreach (Rule rule in TaleData_Pawn.GenerateFrom(pawn).GetRules("ANYPAWN"))
+            // God mode has no pawn: use vanilla's pawnless source (what
+            // CompUniqueWeapon uses for generated names), resolved once because
+            // it builds a whole pawn and a name regenerates on every trait
+            // toggle and reroll.
+            TaleData_Pawn nameSource;
+            if (pawn != null)
+                nameSource = TaleData_Pawn.GenerateFrom(pawn);
+            else
+            {
+                if (godModeNameSource == null)
+                    godModeNameSource = TaleData_Pawn.GenerateRandom(humanLike: true);
+                nameSource = godModeNameSource;
+            }
+            foreach (Rule rule in nameSource.GetRules("ANYPAWN"))
                 request.Rules.Add(rule);
 
             return NameGenerator.GenerateName(request, null, false, "r_weapon_name").StripTags();
         }
+
+        // Lazily filled name-grammar pawn data for god mode (see above).
+        private TaleData_Pawn godModeNameSource;
 
         // Builds a diagnostic message pointing the user toward the most likely
         // source of the failure: a malformed translation of the vanilla

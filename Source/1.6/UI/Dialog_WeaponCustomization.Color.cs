@@ -228,10 +228,10 @@ namespace UniqueWeaponsUnbound
 
         private void DrawIdeoColorOverlay(Rect swatchRect, ColorDef colorDef)
         {
-            bool isFavorite = pawn.story?.favoriteColor != null
+            bool isFavorite = pawn?.story?.favoriteColor != null
                 && GenColor.IndistinguishableFrom(colorDef.color, pawn.story.favoriteColor.color);
 
-            bool isPawnIdeo = pawn.Ideo?.colorDef != null
+            bool isPawnIdeo = pawn?.Ideo?.colorDef != null
                 && !Find.IdeoManager.classicMode
                 && GenColor.IndistinguishableFrom(colorDef.color, pawn.Ideo.colorDef.color);
 

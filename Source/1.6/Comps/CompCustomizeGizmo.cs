@@ -99,6 +99,9 @@ namespace UniqueWeaponsUnbound
             // comp, so the dev-mode "no unique variant" reason never reaches
             // the gizmo (the right-click options still show it); the other
             // HiddenUnlessDev reasons surface below as a disabled gizmo.
+            // Dev mode plus god mode short-circuits everything after the two
+            // early returns: it returns an always-enabled gizmo before any
+            // gate runs, since a god-mode edit needs no pawn or workbench.
             if (!parent.Spawned)
                 return null;
 
@@ -109,6 +112,9 @@ namespace UniqueWeaponsUnbound
             // large drag-selections (battlefield loot).
             if (MultipleWeaponsSelected())
                 return null;
+
+            if (DebugSettings.ShowDevGizmos)
+                return BuildGodModeGizmo(parent);
 
             AcceptanceReport customizable = CustomizationRules.IsCustomizable(parent);
             if (!customizable.Accepted && customizable.Reason.NullOrEmpty())
@@ -164,6 +170,49 @@ namespace UniqueWeaponsUnbound
                 }
             };
 
+            return gizmo;
+        }
+
+        // Dev-only gizmo for dev mode plus god mode. It skips every gate
+        // (IsCustomizable, craftability, skill, workbench search) on purpose:
+        // the comp is only injected into defs with a customization path, so
+        // every weapon that gets here is customizable, and god mode edits need
+        // no colonist, bench, research or ingredients.
+        private static Gizmo BuildGodModeGizmo(Thing parent)
+        {
+            Command_Action gizmo = new Command_Action();
+            gizmo.defaultLabel = "DEV: " + "UWU_CustomizeGizmoLabel".Translate();
+            gizmo.defaultDesc = "God mode opens the customization dialog directly. "
+                + "Changes are free and apply immediately, with no colonist, "
+                + "workbench, research or ingredients involved.";
+            gizmo.icon = UWU_Textures.Customize;
+            gizmo.action = delegate
+            {
+                try
+                {
+                    try
+                    {
+                        EquippableAbilityUtility.HealOrphaned(parent);
+                    }
+                    catch (Exception healEx)
+                    {
+                        string healName = parent?.def?.defName ?? "(null)";
+                        Log.ErrorOnce(
+                            "[Unique Weapons Unbound] Orphaned-ability heal failed for "
+                                + healName + ": " + healEx,
+                            ("UWU_GodModeHeal_" + healName).GetHashCode());
+                    }
+                    Find.WindowStack.Add(new Dialog_WeaponCustomization(parent));
+                }
+                catch (Exception ex)
+                {
+                    string defName = parent?.def?.defName ?? "(null)";
+                    Log.ErrorOnce(
+                        "[Unique Weapons Unbound] God-mode customize action failed for "
+                            + defName + ": " + ex,
+                        ("UWU_GodModeAction_" + defName).GetHashCode());
+                }
+            };
             return gizmo;
         }
 

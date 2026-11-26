@@ -8,13 +8,13 @@ using Verse.AI;
 namespace UniqueWeaponsUnbound
 {
     // Work phase: ledger reads/writes against placedIngredients (populated
-    // by the Haul phase) and the refundLedger float credits, then per-op
-    // mutation of the weapon Thing. Pays each op's cost from the ledger
-    // before applying the trait/cosmetics/color change, and converts
-    // base<->unique atomically when the trait count crosses the 0<->1
-    // boundary. A throw inside an op bails the whole job rather than
-    // continuing onto the next op (which could blow trait limits or
-    // depend on a refund credit that never materialised).
+    // by the Haul phase) and the refundLedger float credits, around the
+    // per-op mutation of the weapon Thing. Pays each op's cost from the
+    // ledger, then hands the trait/cosmetics/color change (and the
+    // base<->unique conversion when the trait count crosses the 0<->1
+    // boundary) to CustomizationApplier. A throw inside an op bails the
+    // whole job rather than continuing onto the next op (which could blow
+    // trait limits or depend on a refund credit that never materialised).
     public partial class JobDriver_CustomizeWeapon
     {
         // Consumes resources from the tracked placedIngredients list rather
@@ -205,137 +205,107 @@ namespace UniqueWeaponsUnbound
 
         private void ApplyOperationInner(CustomizationOp op)
         {
-            switch (op.type)
+            // Pay the cost first, before any mutation (def conversion, trait
+            // add or removal) can leave a partial state: placed ingredients
+            // may have been destroyed since the precheck (fire, explosion,
+            // deterioration). Negative-trait removals carry a cost just as
+            // additions do; cosmetics ops carry none.
+            if (op.type != OpType.ApplyCosmetics && !TryConsumeOpCost(op.cost))
             {
-                case OpType.RemoveTrait:
-                    // Negative-trait removals carry a cost (op.cost). Pay it before
-                    // removing the trait so a placed-ingredient shortfall can't leave
-                    // the trait already gone with no payment recorded.
-                    if (!TryConsumeOpCost(op.cost))
-                    {
-                        RecordShortfallBail(op.trait);
-                        EndJobWith(JobCondition.Incompletable);
-                        return;
-                    }
-
-                    WeaponModificationUtility.RemoveTrait(weapon, op.trait);
-
-                    // Credit refund to the virtual ledger atomically with the removal.
-                    // Raw costs are stored on the op; apply CostMultiplier and RefundRate
-                    // here as float to defer rounding until resources are actually spawned
-                    // or consumed.
-                    if (op.refund != null)
-                    {
-                        foreach (ThingDefCountClass refund in op.refund)
-                        {
-                            float credit = refund.count
-                                * TraitCostUtility.CostMultiplier
-                                * TraitCostUtility.RefundRate;
-                            if (refundLedger.ContainsKey(refund.thingDef))
-                                refundLedger[refund.thingDef] += credit;
-                            else
-                                refundLedger[refund.thingDef] = credit;
-                        }
-                    }
-
-                    // If removing the last trait, convert unique→base atomically
-                    CompUniqueWeapon removeComp = weapon.TryGetComp<CompUniqueWeapon>();
-                    if (removeComp?.TraitsListForReading.Count == 0
-                        && UWU_Mod.Settings.allowDefConversion)
-                    {
-                        ThingDef baseDef = WeaponRegistry.GetBaseVariant(weapon.def);
-                        if (baseDef != null)
-                            ConvertWeaponInPlace(baseDef);
-                    }
-                    break;
-
-                case OpType.ApplyCosmetics:
-                    if (weapon.TryGetComp<CompUniqueWeapon>() != null)
-                    {
-                        if (op.nameToApply != null)
-                            WeaponModificationUtility.SetName(weapon, op.nameToApply);
-                        if (op.textureIndexToApply.HasValue)
-                            WeaponModificationUtility.SetTextureIndex(weapon, op.textureIndexToApply.Value);
-                    }
-                    break;
-
-                case OpType.AddTrait:
-                    // Pay the cost first — if placed ingredients have been destroyed
-                    // (fire, explosion, deterioration), abort cleanly before any
-                    // mutation (def conversion, trait add) leaves a partial state.
-                    if (!TryConsumeOpCost(op.cost))
-                    {
-                        RecordShortfallBail(op.trait);
-                        EndJobWith(JobCondition.Incompletable);
-                        return;
-                    }
-
-                    // If weapon is currently base, convert base→unique first
-                    if (!WeaponRegistry.IsUniqueWeapon(weapon.def) && UWU_Mod.Settings.allowDefConversion)
-                    {
-                        ThingDef uniqueDef = WeaponRegistry.GetUniqueVariant(weapon.def);
-                        if (uniqueDef != null)
-                            ConvertWeaponInPlace(uniqueDef);
-                    }
-
-                    WeaponModificationUtility.AddTrait(weapon, op.trait);
-
-                    // Apply bundled cosmetics (merged from a cosmetics op that
-                    // would have been a no-op when the weapon was in base state)
-                    if (weapon.TryGetComp<CompUniqueWeapon>() != null)
-                    {
-                        if (op.nameToApply != null)
-                            WeaponModificationUtility.SetName(weapon, op.nameToApply);
-                        if (op.textureIndexToApply.HasValue)
-                            WeaponModificationUtility.SetTextureIndex(weapon, op.textureIndexToApply.Value);
-                    }
-                    break;
+                RecordShortfallBail(op.trait);
+                EndJobWith(JobCondition.Incompletable);
+                return;
             }
 
-            // Apply color change if this op carries one
-            if (weapon.TryGetComp<CompUniqueWeapon>() != null)
+            // The mutation itself is shared with the dev god-mode edit; see
+            // CustomizationApplier. This job's parts arrive as the two
+            // callbacks.
+            CustomizationApplier.ApplyOp(
+                weapon, op, spec.finalTextureIndex, UWU_Mod.Settings.allowDefConversion,
+                onConverted: AdoptConvertedWeapon,
+                onTraitRemoved: () => CreditRefund(op));
+        }
+
+        // Credits a removal's refund to the virtual ledger atomically with the
+        // removal. Raw costs are stored on the op; apply CostMultiplier and
+        // RefundRate here as float to defer rounding until resources are
+        // actually spawned or consumed.
+        private void CreditRefund(CustomizationOp op)
+        {
+            if (op.refund == null)
+                return;
+            foreach (ThingDefCountClass refund in op.refund)
             {
-                if (op.clearColor)
-                    WeaponModificationUtility.SetColor(weapon, null);
-                else if (op.colorToApply != null)
-                    WeaponModificationUtility.SetColor(weapon, op.colorToApply);
+                float credit = refund.count
+                    * TraitCostUtility.CostMultiplier
+                    * TraitCostUtility.RefundRate;
+                if (refundLedger.ContainsKey(refund.thingDef))
+                    refundLedger[refund.thingDef] += credit;
+                else
+                    refundLedger[refund.thingDef] = credit;
             }
         }
 
-        // Converts the weapon to a different ThingDef in-place (base↔unique).
-        // Destroys the current weapon, spawns a new one at the same position,
-        // and updates reservations. Called atomically within an ApplyOperation
-        // step when a trait change crosses the 0↔1 boundary.
-        private void ConvertWeaponInPlace(ThingDef targetDef)
+        // Takes over the replacement weapon a base↔unique conversion just
+        // spawned in place of the old one: moves the reservations across and
+        // repoints the driver at it.
+        private void AdoptConvertedWeapon(Thing newWeapon)
         {
-            Thing newWeapon = WeaponDefConversion.ConvertWeaponDef(weapon, targetDef);
-            IntVec3 pos = weapon.Position;
-            Map map = weapon.Map;
-
-            // Transfer relic status and authored art BEFORE destroying the old
-            // weapon: relic transfer keeps Thing.Destroy() from firing
-            // Notify_ThingLost on the precept, and art transfer hands off the
-            // TaleReference before PostDestroy would tear it down.
-            WeaponDefConversion.TransferRelicStatus(weapon, newWeapon);
-            WeaponDefConversion.TransferArt(weapon, newWeapon);
-
-            if (weapon.Spawned)
-                weapon.Destroy();
-            else if (!weapon.Destroyed)
-                weapon.Destroy();
-
-            // Apply desired texture on base→unique so it doesn't flash a random variant
-            if (WeaponRegistry.IsUniqueWeapon(targetDef)
-                && spec.finalTextureIndex.HasValue)
-                WeaponModificationUtility.SetTextureIndex(newWeapon, spec.finalTextureIndex.Value);
-
-            GenSpawn.Spawn(newWeapon, pos, map);
             pawn.Reserve(newWeapon, job);
             pawn.Map.physicalInteractionReservationManager.Reserve(pawn, job, newWeapon);
             weapon = newWeapon;
             // Keep the job target in sync with the live weapon: a save taken
             // after a conversion must not scribe targetB as a destroyed ref.
             job.SetTarget(WeaponIndex, newWeapon);
+        }
+
+        // --- Dev god-mode edit (CustomizationApplier.ApplyInstantly) ---
+
+        // Every customization job currently running against this weapon,
+        // from the walk to a ground weapon through to the work loop. Queued
+        // jobs are left out, ours and the Equip/TakeInventory a previous
+        // interruption queued alike: they hold no spec to go stale, and if
+        // the edit converts the def they find their target destroyed when
+        // they start and end there (a queued customization reports the
+        // weapon as lost). Accepted for a dev-only edit.
+        internal static List<JobDriver_CustomizeWeapon> ActiveOn(Thing weapon)
+        {
+            var result = new List<JobDriver_CustomizeWeapon>();
+            Map map = weapon.MapHeld;
+            if (map == null)
+                return result;
+
+            IReadOnlyList<Pawn> pawns = map.mapPawns.AllPawnsSpawned;
+            for (int i = 0; i < pawns.Count; i++)
+            {
+                if (pawns[i].jobs?.curDriver is JobDriver_CustomizeWeapon driver
+                    && driver.job?.GetTarget(WeaponIndex).Thing == weapon)
+                {
+                    result.Add(driver);
+                }
+            }
+            return result;
+        }
+
+        // A god-mode edit replaced the weapon Thing under this job. Follow it
+        // so the interruption that comes next cleans up against the live
+        // weapon. The field stays null before the acquire toil has set it, as
+        // everywhere else in the driver.
+        internal void RetargetWeapon(Thing newWeapon)
+        {
+            if (weapon != null)
+                weapon = newWeapon;
+            job.SetTarget(WeaponIndex, newWeapon);
+        }
+
+        // Cancels this job because a god-mode edit changed the weapon under
+        // it. An ordinary forced interruption, so the finish action runs as
+        // for a draft or a cancel: carried ingredients are dropped, refunds
+        // already earned are spawned, and the weapon's return is queued.
+        internal void InterruptForInstantEdit()
+        {
+            if (pawn.jobs?.curDriver == this)
+                pawn.jobs.EndCurrentJob(JobCondition.InterruptForced);
         }
     }
 }

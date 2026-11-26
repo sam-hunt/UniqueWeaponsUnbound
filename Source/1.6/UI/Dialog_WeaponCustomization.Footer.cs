@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -176,6 +177,12 @@ namespace UniqueWeaponsUnbound
                     // (total addition cost minus expected refunds) for hauling.
                     var spec = BuildCustomizationSpec(currentNetCost);
 
+                    if (godMode)
+                    {
+                        ApplyGodModeEdit(spec);
+                        return;
+                    }
+
                     // Reserve ingredients synchronously while forcePause holds the game
                     // still — no other pawn AI runs between the per-frame availability
                     // check and this commit, so what the player saw is what they get.
@@ -328,9 +335,9 @@ namespace UniqueWeaponsUnbound
             bool willBeBaseAfterRemovals = remainingOriginalTraits.Count == 0
                 && WeaponRegistry.IsUniqueWeapon(weapon.def)
                 && baseDef != null
-                && UWU_Mod.Settings.allowDefConversion;
+                && AllowDefConversion;
             bool startsAsBase = !WeaponRegistry.IsUniqueWeapon(weapon.def)
-                && UWU_Mod.Settings.allowDefConversion;
+                && AllowDefConversion;
             bool deferCosmetics = (willBeBaseAfterRemovals || startsAsBase) && adds.Count > 0;
 
             string deferredName = null;
@@ -412,6 +419,25 @@ namespace UniqueWeaponsUnbound
 
         public override void OnCancelKeyPressed()
         {
+            Close();
+        }
+
+        // God-mode Confirm: applies the spec to the weapon on the spot, with
+        // no pawn, job or payment. Dev-only, so a failure is a Log.Error (which
+        // opens the log window in dev mode) rather than a player message. The
+        // dialog closes either way; a failed op can leave the weapon partly
+        // edited.
+        private void ApplyGodModeEdit(CustomizationSpec spec)
+        {
+            try
+            {
+                CustomizationApplier.ApplyInstantly(weapon, spec);
+            }
+            catch (Exception ex)
+            {
+                Log.Error("[Unique Weapons Unbound] God-mode customization failed for "
+                    + weapon?.def?.defName + "; the weapon may be partly edited: " + ex);
+            }
             Close();
         }
 

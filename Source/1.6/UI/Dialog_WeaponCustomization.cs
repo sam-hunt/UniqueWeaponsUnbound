@@ -47,6 +47,11 @@ namespace UniqueWeaponsUnbound
         private readonly Pawn pawn;
         private readonly Thing weapon;
         private readonly Building_WorkTable workbench;
+        // Dev-only god mode, fixed at construction (never re-read from
+        // DebugSettings). Changes: no pawn or workbench (both null), nothing
+        // costs anything, the progression filter is off, def conversion is
+        // always allowed, and Confirm applies the edit instantly.
+        private readonly bool godMode;
         private readonly ThingDef uniqueDef;
         private readonly ThingDef baseDef; // null if unique weapon has no detected base
         private readonly List<WeaponTraitDef> originalTraits;
@@ -165,7 +170,20 @@ namespace UniqueWeaponsUnbound
 
         public Dialog_WeaponCustomization(
             Pawn pawn, Thing weapon, Building_WorkTable workbench)
+            : this(pawn, weapon, workbench, false)
         {
+        }
+
+        // God-mode flavour: no pawn, no workbench, everything free.
+        public Dialog_WeaponCustomization(Thing weapon)
+            : this(null, weapon, null, true)
+        {
+        }
+
+        private Dialog_WeaponCustomization(
+            Pawn pawn, Thing weapon, Building_WorkTable workbench, bool godMode)
+        {
+            this.godMode = godMode;
             this.pawn = pawn;
             this.weapon = weapon;
             this.workbench = workbench;
@@ -206,7 +224,7 @@ namespace UniqueWeaponsUnbound
             // RHS list can hide traits the player can't yet see and disable traits only
             // available on hostile-held weapons. Snapshot is dialog-lifetime — see
             // availableResources comment for why it can't change while we're open.
-            if (UWU_Mod.Settings.restrictTraitsToDiscovered)
+            if (!godMode && UWU_Mod.Settings.restrictTraitsToDiscovered)
                 progressionPool = TraitProgressionPool.Build();
 
             // Default to hiding negative traits unless the weapon already has one
@@ -344,6 +362,9 @@ namespace UniqueWeaponsUnbound
 
         // --- Computed properties ---
 
+        // God mode always allows def conversion, whatever the setting says.
+        private bool AllowDefConversion => godMode || UWU_Mod.Settings.allowDefConversion;
+
         private ThingDef ResultingDef
         {
             get
@@ -351,7 +372,7 @@ namespace UniqueWeaponsUnbound
                 if (desiredTraits.Count > 0)
                     return uniqueDef;
                 // No desired traits — revert to base if one exists
-                if (baseDef != null && UWU_Mod.Settings.allowDefConversion)
+                if (baseDef != null && AllowDefConversion)
                     return baseDef;
                 // Unique weapon with no detected base — keep unique def with zero traits.
                 // This handles edge cases where a unique weapon has no base weapon mapping.
@@ -361,7 +382,7 @@ namespace UniqueWeaponsUnbound
 
         // True when weapon will revert to its non-unique base def (no traits,
         // base exists). Name/texture/color controls are disabled in this state.
-        private bool IsRevertedToBase => desiredTraits.Count == 0 && baseDef != null && UWU_Mod.Settings.allowDefConversion;
+        private bool IsRevertedToBase => desiredTraits.Count == 0 && baseDef != null && AllowDefConversion;
 
         // The effective display color: forced color from traits takes priority,
         // otherwise the player's manual choice.
@@ -527,6 +548,12 @@ namespace UniqueWeaponsUnbound
         // affecting the cache.
         private List<ThingDefCountClass> CachedPipelineCost(WeaponTraitDef trait, bool isRemoval)
         {
+            // God mode choke point: every cost and refund in the dialog
+            // derives from this method, so an empty list here zeroes them all
+            // and keeps GetAvailableCount (which needs a pawn) unreachable.
+            if (godMode)
+                return new List<ThingDefCountClass>();
+
             var key = (trait, isRemoval);
             if (pipelineCache.TryGetValue(key, out List<ThingDefCountClass> cached))
                 return CloneCosts(cached);

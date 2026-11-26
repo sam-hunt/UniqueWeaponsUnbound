@@ -12,9 +12,10 @@ namespace UniqueWeaponsUnbound
     //
     //   .Haul.cs     - pickup/unload routing, drop-cell selection,
     //                  placedIngredients population (TrackAndReservePlaced)
-    //   .Work.cs     - placedIngredients/refundLedger reads + writes,
-    //                  per-op trait/cosmetics/color mutation, base<->unique
-    //                  def conversion
+    //   .Work.cs     - placedIngredients/refundLedger reads + writes
+    //                  around each op; the weapon mutation itself is
+    //                  CustomizationApplier, shared with the dev god-mode
+    //                  edit, whose job-cancelling hooks also live here
     //   .Recovery.cs - end-of-job cleanup: drop unloaded inventory, queue
     //                  Equip/TakeInventory follow-up so the weapon returns
     //                  to where it started
@@ -721,54 +722,12 @@ namespace UniqueWeaponsUnbound
             Toil finalize = ToilMaker.MakeToil("MakeNewToils");
             finalize.initAction = delegate
             {
-                // Each step is isolated so a throw doesn't Errored the job
-                // and surface UWU_BailUnexpected — by this toil the weapon is
-                // already traited and ingredients are consumed, so failure
-                // here is post-success cleanup. Continue to admire + return
-                // so the player walks away with the customized weapon; raise
-                // a soft message naming what specifically didn't stick.
-
-                // Final Setup call for ability prop wiring. Routed through the
-                // utility so cosmetics-only customizations don't free-reload
-                // unchanged ability traits — vanilla Setup() forces
-                // RemainingCharges = MaxCharges on every ability trait it sees.
-                try
-                {
-                    EquippableAbilityUtility.SyncToTraits(weapon);
-                }
-                catch (Exception ex)
-                {
-                    Log.Error("[Unique Weapons Unbound] Ability sync failed during finalize on "
-                        + WeaponLabel + ": " + ex);
-                    Messages.Message(
-                        "UWU_FinalizeAbilitySyncFailed".Translate(WeaponLabel).CapitalizeFirst(),
-                        weapon, MessageTypeDefOf.NegativeEvent, historical: false);
-                }
-
-                // Apply final color after Setup() to ensure it sticks
-                try
-                {
-                    CompUniqueWeapon uniqueComp = weapon.TryGetComp<CompUniqueWeapon>();
-                    if (spec.finalColor != null && uniqueComp != null)
-                        WeaponModificationUtility.SetColor(weapon, spec.finalColor);
-                }
-                catch (Exception ex)
-                {
-                    Log.Error("[Unique Weapons Unbound] Final color application failed on "
-                        + WeaponLabel + ": " + ex);
-                    Messages.Message(
-                        "UWU_FinalizeColorFailed".Translate(WeaponLabel).CapitalizeFirst(),
-                        weapon, MessageTypeDefOf.NegativeEvent, historical: false);
-                }
-
-                // Refresh VEF / Alpha Armoury's trait-driven graphic override now the
-                // trait list (and color-one) are final. VEF only recomputes on
-                // equip/load, so without this a freshly added attachment texture
-                // wouldn't show — and a removed one wouldn't clear — until the next
-                // equip/drop. Self-guarding and self-catching: a no-op when VEF is
-                // absent, and a soft cosmetic catch-up that self-heals on next equip
-                // even if it fails, so no player-facing message.
-                VEFWeaponTraitGraphicsIntegration.RefreshTraitGraphic(weapon);
+                // Shared with the dev god-mode edit. Each step inside is
+                // isolated so a throw doesn't Errored the job and surface
+                // UWU_BailUnexpected: failure here is post-success cleanup,
+                // so the job continues to admire + return and the player
+                // walks away with the customized weapon.
+                CustomizationApplier.FinalizeWeapon(weapon, spec.finalColor, () => WeaponLabel);
             };
             finalize.defaultCompleteMode = ToilCompleteMode.Instant;
             yield return finalize;
