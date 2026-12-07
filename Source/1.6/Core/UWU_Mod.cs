@@ -295,16 +295,18 @@ namespace UniqueWeaponsUnbound
             listing.Gap();
 
             // Locked off without Ideology, whose palettes these are. The label
-            // names the palette as the color picker heads it ("Ideology
-            // colors"), so the DLC itself is named, in its colour, only by the
-            // requirement suffix and only while it is missing.
+            // and tooltip name the DLC in its colour whether or not it is
+            // active (a passing mention, coloured like any other); the
+            // requirement suffix repeats the name only while it is missing.
             bool ideologyActive = ModsConfig.IdeologyActive;
-            TaggedString ideoColorsLabel = "UWU_EnableIdeoColors".Translate();
+            string ideologyName = IdeologyName().Colorize(IdeologyColor);
+            TaggedString ideoColorsLabel = "UWU_EnableIdeoColors".Translate(ideologyName);
             if (!ideologyActive)
-                ideoColorsLabel += "UWU_RequiresSuffix".Translate(IdeologyName().Colorize(IdeologyColor));
+                ideoColorsLabel += "UWU_RequiresSuffix".Translate(ideologyName);
             CheckboxRow(listing,
                 ideoColorsLabel.Resolve(),
                 "UWU_EnableIdeoColorsDesc".Translate(
+                    ideologyName,
                     StateWord(Defaults.enableIdeologyColors)).Resolve(),
                 ref Settings.enableIdeologyColors,
                 forced: ideologyActive ? (bool?)null : false);

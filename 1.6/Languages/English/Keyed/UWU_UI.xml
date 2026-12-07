@@ -207,8 +207,10 @@
   <!-- Settings: Miscellaneous -->
   <UWU_AllowDefConversion>Allow making weapons unique</UWU_AllowDefConversion>
   <UWU_AllowDefConversionDesc>When enabled, adding a trait to a weapon that is not unique will turn it into its unique version, and removing every trait will turn it back. When disabled, only weapons that are already unique can be customized, and one with no traits left will stay unique. Default: {0}.</UWU_AllowDefConversionDesc>
-  <UWU_EnableIdeoColors>Enable Ideology color options</UWU_EnableIdeoColors>
-  <UWU_EnableIdeoColorsDesc>Show Ideology and miscellaneous color palettes in the weapon customization color picker. Default: {0}.</UWU_EnableIdeoColorsDesc>
+  <!-- {0} = Ideology (the DLC's name) -->
+  <UWU_EnableIdeoColors>Enable {0} color options</UWU_EnableIdeoColors>
+  <!-- {0} = Ideology (the DLC's name), {1} = the default (enabled or disabled) -->
+  <UWU_EnableIdeoColorsDesc>Show {0} and miscellaneous color palettes in the weapon customization color picker. Default: {1}.</UWU_EnableIdeoColorsDesc>
   <UWU_EnableStructureColors>Enable structure color options</UWU_EnableStructureColors>
   <UWU_EnableStructureColorsDesc>Show the structure color palette in the weapon customization color picker. Default: {0}.</UWU_EnableStructureColorsDesc>
   <UWU_EnforceTraitColors>Enforce trait colors</UWU_EnforceTraitColors>

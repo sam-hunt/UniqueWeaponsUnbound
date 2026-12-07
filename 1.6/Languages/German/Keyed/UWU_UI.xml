@@ -358,10 +358,10 @@
   <UWU_AllowDefConversion>Umwandlung in einzigartige Waffen erlauben</UWU_AllowDefConversion>
   <!-- EN: When enabled, adding a trait to a weapon that is not unique will turn it into its unique version, and removing every trait will turn it back. When disabled, only weapons that are already unique can be customized, and one with no traits left will stay unique. Default: {0}. -->
   <UWU_AllowDefConversionDesc>Wenn aktiviert, macht das Hinzufügen eines Merkmals aus einer nicht einzigartigen Waffe ihre einzigartige Version, und das Entfernen aller Merkmale macht sie wieder zur Basiswaffe. Wenn deaktiviert, können nur bereits einzigartige Waffen angepasst werden, und eine Waffe ohne Merkmale bleibt einzigartig. Standard: {0}.</UWU_AllowDefConversionDesc>
-  <!-- EN: Enable Ideology color options -->
-  <UWU_EnableIdeoColors>Ideologie-Farboptionen aktivieren</UWU_EnableIdeoColors>
-  <!-- EN: Show Ideology and miscellaneous color palettes in the weapon customization color picker. Default: {0}. -->
-  <UWU_EnableIdeoColorsDesc>Zeigt die Farbpaletten von Ideologie und Sonstiges in der Farbauswahl der Waffenanpassung an. Standard: {0}.</UWU_EnableIdeoColorsDesc>
+  <!-- EN: Enable {0} color options -->
+  <UWU_EnableIdeoColors>{0}-Farboptionen aktivieren</UWU_EnableIdeoColors>
+  <!-- EN: Show {0} and miscellaneous color palettes in the weapon customization color picker. Default: {1}. -->
+  <UWU_EnableIdeoColorsDesc>Zeigt die Farbpaletten von {0} und Sonstiges in der Farbauswahl der Waffenanpassung an. Standard: {1}.</UWU_EnableIdeoColorsDesc>
   <!-- EN: Enable structure color options -->
   <UWU_EnableStructureColors>Struktur-Farboptionen aktivieren</UWU_EnableStructureColors>
   <!-- EN: Show the structure color palette in the weapon customization color picker. Default: {0}. -->

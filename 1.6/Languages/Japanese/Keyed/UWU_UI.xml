@@ -342,10 +342,10 @@
   <UWU_AllowDefConversion>武器をユニークにすることを許可</UWU_AllowDefConversion>
   <!-- EN: When enabled, adding a trait to a weapon that is not unique will turn it into its unique version, and removing every trait will turn it back. When disabled, only weapons that are already unique can be customized, and one with no traits left will stay unique. Default: {0}. -->
   <UWU_AllowDefConversionDesc>有効にすると,ユニークでない武器に特性を追加したときにユニーク版へ変わり,特性をすべて取り除くと元に戻ります.無効にすると,すでにユニークな武器だけがカスタマイズでき,特性がなくなってもユニークなままです.デフォルト: {0}.</UWU_AllowDefConversionDesc>
-  <!-- EN: Enable Ideology color options -->
-  <UWU_EnableIdeoColors>思想の色オプションを有効化</UWU_EnableIdeoColors>
-  <!-- EN: Show Ideology and miscellaneous color palettes in the weapon customization color picker. Default: {0}. -->
-  <UWU_EnableIdeoColorsDesc>武器カスタマイズのカラーピッカーに,思想およびその他のカラーパレットを表示します.デフォルト: {0}.</UWU_EnableIdeoColorsDesc>
+  <!-- EN: Enable {0} color options -->
+  <UWU_EnableIdeoColors>{0}の色オプションを有効化</UWU_EnableIdeoColors>
+  <!-- EN: Show {0} and miscellaneous color palettes in the weapon customization color picker. Default: {1}. -->
+  <UWU_EnableIdeoColorsDesc>武器カスタマイズのカラーピッカーに,{0}およびその他のカラーパレットを表示します.デフォルト: {1}.</UWU_EnableIdeoColorsDesc>
   <!-- EN: Enable structure color options -->
   <UWU_EnableStructureColors>建築物の色オプションを有効化</UWU_EnableStructureColors>
   <!-- EN: Show the structure color palette in the weapon customization color picker. Default: {0}. -->

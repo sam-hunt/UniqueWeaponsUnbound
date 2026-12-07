@@ -352,10 +352,10 @@
   <UWU_AllowDefConversion>允许将武器变为特化武器</UWU_AllowDefConversion>
   <!-- EN: When enabled, adding a trait to a weapon that is not unique will turn it into its unique version, and removing every trait will turn it back. When disabled, only weapons that are already unique can be customized, and one with no traits left will stay unique. Default: {0}. -->
   <UWU_AllowDefConversionDesc>启用后，为非特化武器添加特性会将其变为对应的特化版本，移除全部特性则会变回原样。禁用后，只有本身已是特化武器的武器才能自定义，特性被移除殆尽的武器仍保持为特化武器。默认：{0}。</UWU_AllowDefConversionDesc>
-  <!-- EN: Enable Ideology color options -->
-  <UWU_EnableIdeoColors>启用文化颜色选项</UWU_EnableIdeoColors>
-  <!-- EN: Show Ideology and miscellaneous color palettes in the weapon customization color picker. Default: {0}. -->
-  <UWU_EnableIdeoColorsDesc>在武器自定义的取色器中显示文化调色板及其他调色板。默认：{0}。</UWU_EnableIdeoColorsDesc>
+  <!-- EN: Enable {0} color options -->
+  <UWU_EnableIdeoColors>启用{0}颜色选项</UWU_EnableIdeoColors>
+  <!-- EN: Show {0} and miscellaneous color palettes in the weapon customization color picker. Default: {1}. -->
+  <UWU_EnableIdeoColorsDesc>在武器自定义的取色器中显示{0}调色板及其他调色板。默认：{1}。</UWU_EnableIdeoColorsDesc>
   <!-- EN: Enable structure color options -->
   <UWU_EnableStructureColors>启用建筑颜色选项</UWU_EnableStructureColors>
   <!-- EN: Show the structure color palette in the weapon customization color picker. Default: {0}. -->

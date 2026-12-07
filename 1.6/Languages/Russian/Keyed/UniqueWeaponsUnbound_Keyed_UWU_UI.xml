@@ -329,10 +329,10 @@
   <UWU_AllowDefConversion>Разрешить делать оружие уникальным</UWU_AllowDefConversion>
   <!-- EN: When enabled, adding a trait to a weapon that is not unique will turn it into its unique version, and removing every trait will turn it back. When disabled, only weapons that are already unique can be customized, and one with no traits left will stay unique. Default: {0}. -->
   <UWU_AllowDefConversionDesc>При включении добавление свойства неуникальному оружию превращает его в уникальную версию, а удаление всех свойств возвращает обратно. При отключении настраивать можно только уже уникальное оружие, и оружие, у которого не осталось свойств, остаётся уникальным. По умолчанию: {0}.</UWU_AllowDefConversionDesc>
-  <!-- EN: Enable Ideology color options -->
-  <UWU_EnableIdeoColors>Включить цвета идеологии</UWU_EnableIdeoColors>
-  <!-- EN: Show Ideology and miscellaneous color palettes in the weapon customization color picker. Default: {0}. -->
-  <UWU_EnableIdeoColorsDesc>Показывать палитры цветов идеологии и прочие в настройщике цвета оружия. По умолчанию: {0}.</UWU_EnableIdeoColorsDesc>
+  <!-- EN: Enable {0} color options -->
+  <UWU_EnableIdeoColors>Включить цвета {0}</UWU_EnableIdeoColors>
+  <!-- EN: Show {0} and miscellaneous color palettes in the weapon customization color picker. Default: {1}. -->
+  <UWU_EnableIdeoColorsDesc>Показывать палитры цветов {0} и прочие в настройщике цвета оружия. По умолчанию: {1}.</UWU_EnableIdeoColorsDesc>
   <!-- EN: Enable structure color options -->
   <UWU_EnableStructureColors>Включить цвета конструкций</UWU_EnableStructureColors>
   <!-- EN: Show the structure color palette in the weapon customization color picker. Default: {0}. -->
