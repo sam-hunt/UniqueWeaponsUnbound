@@ -15,11 +15,15 @@ namespace UniqueWeaponsUnbound
     //   - Weapons equipped/inventoried/carried by spawned pawns on those maps.
     //   - Weapons equipped/inventoried/carried by pawns in player-faction
     //     caravans.
-    //   - Alpha Armoury weapon kits (when that mod is loaded) on the ground or
-    //     in pawn inventory/carry trackers. Each kit stores one applicable
-    //     trait.
-    // Weapons inside non-spawned ThingHolders (caskets, ancient containers) are
-    // excluded automatically because they don't appear in ListerThings.
+    //   - Weapons held inside a player-owned ThingHolder on those maps (outfit
+    //     stands, transporters, modded storage that keeps its contents
+    //     despawned). Vanilla shelves need no such rule: Building_Storage keeps
+    //     its items spawned, so the ground scan already sees them.
+    //   - Alpha Armoury weapon kits (when that mod is loaded) in any of the
+    //     places above. Each kit stores one applicable trait.
+    // Weapons inside any other non-spawned ThingHolder (unopened caskets and
+    // crates, another faction's containers) stay excluded: they don't appear
+    // in ListerThings and their holder fails the player-owned test.
     //
     // Built once at dialog construction; treat as immutable thereafter.
     public sealed class TraitProgressionPool
@@ -116,7 +120,7 @@ namespace UniqueWeaponsUnbound
 
             // Ground/loose unique weapons and Alpha Armoury kits. ListerThings excludes
             // things held in non-spawned ThingOwners (pawn equipment/inventory, casket
-            // contents), so this naturally implements the "not in unknown container" rule.
+            // contents); ScanPlayerHolders below adds back the holders that count.
             foreach (Thing t in map.listerThings.AllThings)
             {
                 if (t is Pawn)
@@ -135,6 +139,8 @@ namespace UniqueWeaponsUnbound
                     AddTrait(kitTrait, nonHostile);
             }
 
+            ScanPlayerHolders(map, fog, nonHostile, hostile);
+
             // Pawn-held weapons. A pawn standing in a fogged cell shouldn't reveal
             // its kit, so the fog check applies symmetrically here.
             if (map.mapPawns != null)
@@ -147,6 +153,92 @@ namespace UniqueWeaponsUnbound
                     ScanPawn(p, isHostile, nonHostile, hostile);
                 }
             }
+        }
+
+        // Reused across scans; the dialog is built on the main thread only.
+        private static readonly List<Thing> tmpHolderRoot = new List<Thing>(1);
+        private static readonly List<IThingHolder> tmpHolders = new List<IThingHolder>();
+        private static readonly List<Thing> tmpHeldThings = new List<Thing>();
+        private static readonly HashSet<Thing> tmpCountedHeld = new HashSet<Thing>();
+
+        // Weapons and kits held inside player-owned holders. Ownership is the
+        // whole "not sealed away" test: an unopened casket or crate is never
+        // player-owned (Building_Casket refuses a claim while its contents are
+        // unknown; decompile-verified on 1.6 and 1.7), and neither is another
+        // faction's container, so no per-type opened check is needed and a
+        // modded loot container fails it by default.
+        private static void ScanPlayerHolders(
+            Map map, FogGrid fog,
+            Dictionary<WeaponTraitDef, int> nonHostile,
+            Dictionary<WeaponTraitDef, int> hostile)
+        {
+            Faction player = Faction.OfPlayer;
+            tmpCountedHeld.Clear();
+            try
+            {
+                List<Thing> candidates = map.listerThings.ThingsInGroup(ThingRequestGroup.ThingHolder);
+                for (int i = 0; i < candidates.Count; i++)
+                {
+                    Thing root = candidates[i];
+                    // Spawned pawns are scanned separately, with their own
+                    // hostility split.
+                    if (root is Pawn || root.Faction != player)
+                        continue;
+                    if (fog?.IsFogged(root.Position) == true)
+                        continue;
+
+                    // The thing itself and any holder comps, as Map.GetChildHolders
+                    // collects them.
+                    tmpHolderRoot.Clear();
+                    tmpHolderRoot.Add(root);
+                    tmpHolders.Clear();
+                    ThingOwnerUtility.AppendThingHoldersFromThings(tmpHolders, tmpHolderRoot);
+
+                    for (int h = 0; h < tmpHolders.Count; h++)
+                    {
+                        ThingOwnerUtility.GetAllThingsRecursively(tmpHolders[h], tmpHeldThings);
+                        for (int j = 0; j < tmpHeldThings.Count; j++)
+                            CountHeldThing(tmpHeldThings[j], player, nonHostile, hostile);
+                    }
+                }
+            }
+            finally
+            {
+                tmpHolderRoot.Clear();
+                tmpHolders.Clear();
+                tmpHeldThings.Clear();
+                tmpCountedHeld.Clear();
+            }
+        }
+
+        private static void CountHeldThing(
+            Thing held, Faction player,
+            Dictionary<WeaponTraitDef, int> nonHostile,
+            Dictionary<WeaponTraitDef, int> hostile)
+        {
+            // A spawned thing was already counted by the ground scan (a holder
+            // may report things it keeps on the map), and a thing reachable
+            // through both a building and its comp must count once, or the
+            // last-copy warning would miss it.
+            if (held.Spawned || !tmpCountedHeld.Add(held))
+                return;
+
+            bool isWeapon = WeaponRegistry.IsUniqueWeapon(held.def);
+            WeaponTraitDef kitTrait = null;
+            if (!isWeapon && !AlphaArmouryIntegration.TryGetKitTrait(held, out kitTrait))
+                return;
+
+            // A held pawn (cryptosleep casket, shuttle) keeps the hostility
+            // split the spawned-pawn scan applies. A corpse's pawn counts as
+            // non-hostile, like any other dead pawn's gear.
+            Pawn holder = ThingOwnerUtility.GetAnyParent<Pawn>(held);
+            bool isHostile = holder != null && !holder.Dead && holder.HostileTo(player);
+            Dictionary<WeaponTraitDef, int> bucket = isHostile ? hostile : nonHostile;
+
+            if (isWeapon)
+                AddWeaponTraits(held, bucket);
+            else
+                AddTrait(kitTrait, bucket);
         }
 
         private static void ScanPawn(
