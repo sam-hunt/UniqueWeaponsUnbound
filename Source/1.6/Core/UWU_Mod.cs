@@ -70,22 +70,17 @@ namespace UniqueWeaponsUnbound
 
             listing.Gap();
 
-            Text.Font = GameFont.Medium;
-            listing.Label("UWU_SettingsProgression".Translate());
-            Text.Font = GameFont.Small;
-            listing.Gap(12.0f);
+            BeginSection(listing, "UWU_SettingsProgression".Translate(), 12f);
 
             listing.CheckboxLabeled(
                 "UWU_RestrictTraitsToDiscovered".Translate(),
                 ref Settings.restrictTraitsToDiscovered,
                 "UWU_RestrictTraitsToDiscoveredDesc".Translate(StateWord(Defaults.restrictTraitsToDiscovered)).Resolve());
 
+            EndSection(listing);
             listing.Gap(18.0f);
 
-            Text.Font = GameFont.Medium;
-            listing.Label("UWU_SettingsTraitCosts".Translate());
-            Text.Font = GameFont.Small;
-            listing.Gap(12.0f);
+            BeginSection(listing, "UWU_SettingsTraitCosts".Translate(), 12f);
 
             listing.CheckboxLabeled(
                 "UWU_UseRecipeBaseCost".Translate(),
@@ -159,12 +154,10 @@ namespace UniqueWeaponsUnbound
                 Settings.complexityFloorScale = Mathf.Round(Settings.complexityFloorScale * 20f) / 20f;
             }
 
+            EndSection(listing);
             listing.Gap(18.0f);
 
-            Text.Font = GameFont.Medium;
-            listing.Label("UWU_SettingsPrerequisites".Translate());
-            Text.Font = GameFont.Small;
-            listing.Gap(6f);
+            BeginSection(listing, "UWU_SettingsPrerequisites".Translate(), 6f);
 
             string qualityLabel = "UWU_MinimumQuality".Translate(Settings.minimumQuality.GetLabel());
             if (Settings.minimumQuality == Defaults.minimumQuality)
@@ -256,12 +249,10 @@ namespace UniqueWeaponsUnbound
 
             DrawSkillCheckSettings(listing);
 
+            EndSection(listing);
             listing.Gap(24.0f);
 
-            Text.Font = GameFont.Medium;
-            listing.Label("UWU_SettingsHaulPlanner".Translate());
-            Text.Font = GameFont.Small;
-            listing.Gap(6f);
+            BeginSection(listing, "UWU_SettingsHaulPlanner".Translate(), 6f);
 
             DrawHaulPlannerOption(listing,
                 HaulPlannerKind.Sequential,
@@ -281,12 +272,10 @@ namespace UniqueWeaponsUnbound
                 "UWU_HaulPlannerThoroughDesc".Translate(),
                 enabled: true);
 
+            EndSection(listing);
             listing.Gap(24.0f);
 
-            Text.Font = GameFont.Medium;
-            listing.Label("UWU_SettingsMiscellaneous".Translate());
-            Text.Font = GameFont.Small;
-            listing.Gap(6f);
+            BeginSection(listing, "UWU_SettingsMiscellaneous".Translate(), 6f);
 
             listing.CheckboxLabeled(
                 "UWU_EnableGroundCustomization".Translate(),
@@ -337,6 +326,7 @@ namespace UniqueWeaponsUnbound
 
             DrawTraitLimitSettings(listing);
 
+            EndSection(listing);
             listing.Gap(60f);
 
             Text.Font = prev;
@@ -349,6 +339,45 @@ namespace UniqueWeaponsUnbound
                 Settings.ResetToDefaults();
                 skillCheckExpanded = null;
             }
+        }
+
+        // Every row sits one step in from its section heading, so the rows
+        // read as the heading's children; the nested groups below (the skill
+        // check, the trait limit options) add their own indent on top of it.
+        private const float SectionIndent = 16f;
+
+        // A section heading, then the indent its rows share until EndSection.
+        // Leaves the font at Small, which every row is drawn in.
+        private static void BeginSection(Listing_Standard listing, string heading, float gapAfter)
+        {
+            Text.Font = GameFont.Medium;
+            listing.Label(heading);
+            Text.Font = GameFont.Small;
+            listing.Gap(gapAfter);
+            IndentRows(listing, SectionIndent);
+        }
+
+        private static void EndSection(Listing_Standard listing)
+        {
+            OutdentRows(listing, SectionIndent);
+        }
+
+        // Listing.Indent moves only the left edge, and every row is laid out
+        // ColumnWidth wide from it (Listing.GetRect; identical on 1.6 and
+        // 1.7), so the width has to come off as well or the row's right edge,
+        // and with it the checkbox, the radio button or the end of the slider,
+        // runs past the rows that are not indented. Rows drawn through
+        // listing.GetRect or the Listing_Standard widgets need nothing more.
+        private static void IndentRows(Listing_Standard listing, float width)
+        {
+            listing.Indent(width);
+            listing.ColumnWidth -= width;
+        }
+
+        private static void OutdentRows(Listing_Standard listing, float width)
+        {
+            listing.ColumnWidth += width;
+            listing.Outdent(width);
         }
 
         // The optional skill prerequisite, behind a "Require minimum crafting
@@ -391,8 +420,7 @@ namespace UniqueWeaponsUnbound
                 return;
 
             listing.Gap(8f);
-            listing.Indent(SkillCheckLabelIndent);
-            listing.ColumnWidth -= SkillCheckLabelIndent;
+            IndentRows(listing, SkillCheckLabelIndent);
             float optionTab = SkillCheckOptionIndent - SkillCheckLabelIndent;
 
             listing.Label("UWU_SkillCheckSubject".Translate(),
@@ -515,8 +543,7 @@ namespace UniqueWeaponsUnbound
                 TooltipHandler.TipRegion(sliderRect, inertTip);
             }
 
-            listing.ColumnWidth += SkillCheckLabelIndent;
-            listing.Outdent(SkillCheckLabelIndent);
+            OutdentRows(listing, SkillCheckLabelIndent);
         }
 
         // The trait count limit, a radio group that closes the Miscellaneous
