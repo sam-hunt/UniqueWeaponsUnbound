@@ -364,14 +364,31 @@
   <UWU_EnforceTraitColors>强制使用特性颜色</UWU_EnforceTraitColors>
   <!-- EN: Some traits, such as gold inlay and tox rounds, set the color of the weapon. When enabled, a weapon with one of these traits will always use that color. When disabled, adding the trait will select its color, but any other color can be picked instead. Default: {0}. -->
   <UWU_EnforceTraitColorsDesc>部分特性，例如黄金镶嵌和剧毒弹，会决定武器的颜色。启用后，带有这类特性的武器将始终使用该颜色。禁用后，添加特性时会选中它的颜色，但也可以改选其他任何颜色。默认：{0}。</UWU_EnforceTraitColorsDesc>
-  <!-- EN: Enforce trait count limit -->
-  <UWU_EnforceMaxTraitLimit>强制特性数量上限</UWU_EnforceMaxTraitLimit>
-  <!-- EN: Unique weapons found in the world never have more than three traits. When enabled, the same limit will apply to customization. When disabled, a weapon can have any number of traits that do not conflict. Default: {0}. -->
-  <UWU_EnforceMaxTraitLimitDesc>世界中发现的特化武器最多只有三项特性。启用后，自定义时也适用同样的上限。禁用后，武器可以拥有任意数量互不冲突的特性。默认：{0}。</UWU_EnforceMaxTraitLimitDesc>
   <!-- EN: Enforce lone trait restrictions -->
   <UWU_EnforceSoleTrait>强制唯一特性限制</UWU_EnforceSoleTrait>
   <!-- EN: Some traits never appear as the only trait on a unique weapon found in the world. When enabled, the same restriction will apply to customization. Default: {0}. -->
   <UWU_EnforceSoleTraitDesc>有些特性从不会作为世界中发现的特化武器上的唯一特性出现。启用后，自定义时也适用同样的限制。默认：{0}。</UWU_EnforceSoleTraitDesc>
+  <!-- EN: Trait count limit -->
+  <UWU_TraitLimit>特性数量上限</UWU_TraitLimit>
+  <!-- EN: The number of traits a weapon can have. -->
+  <UWU_TraitLimitDesc>武器可以拥有的特性数量。</UWU_TraitLimitDesc>
+  <!-- EN: Three traits -->
+  <UWU_TraitLimitVanilla>三项特性</UWU_TraitLimitVanilla>
+  <!-- EN: Unique weapons found in the world never have more than three traits. The same limit will apply to customization. -->
+  <UWU_TraitLimitVanillaDesc>世界中发现的特化武器最多只有三项特性。自定义时也适用同样的上限。</UWU_TraitLimitVanillaDesc>
+  <!-- {0} = the limit for each quality, awful first, slash-separated, e.g. 0/0/0/1/2/3/3 -->
+  <!-- EN: Based on the weapon's quality ({0}) -->
+  <UWU_TraitLimitByQuality>基于武器的品质（{0}）</UWU_TraitLimitByQuality>
+  <!-- {0} = comma-separated list of quality entries, each formatted with UWU_TraitLimitQualityEntry, {1} = good (the lowest quality that can have a trait) -->
+  <!-- EN: Weapons of higher quality can have more traits: {0}. A weapon below {1} quality cannot be given any traits. -->
+  <UWU_TraitLimitByQualityDesc>品质越高的武器可以拥有越多特性：{0}。品质低于{1}的武器无法获得任何特性。</UWU_TraitLimitByQualityDesc>
+  <!-- {0} = quality (lowercase), {1} = the number of traits it allows -->
+  <!-- EN: {0} {1} -->
+  <UWU_TraitLimitQualityEntry>{0} {1}项</UWU_TraitLimitQualityEntry>
+  <!-- EN: Unlimited -->
+  <UWU_TraitLimitUnlimited>不限</UWU_TraitLimitUnlimited>
+  <!-- EN: A weapon can have any number of traits that do not conflict. -->
+  <UWU_TraitLimitUnlimitedDesc>武器可以拥有任意数量互不冲突的特性。</UWU_TraitLimitUnlimitedDesc>
   <!-- EN: Restrict available traits to discovered weapons -->
   <UWU_RestrictTraitsToDiscovered>将可用特性限制为已发现的武器</UWU_RestrictTraitsToDiscovered>
   <!-- EN: When enabled, only traits found on unique weapons on your maps or in your caravans can be added. Weapons hidden by fog, sealed away or carried by hostiles do not count. When disabled, every trait can be added. Default: {0}. -->

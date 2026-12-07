@@ -463,14 +463,31 @@
   <UWU_EnforceTraitColors>Aplicar cores das características</UWU_EnforceTraitColors>
   <!-- EN: Some traits, such as gold inlay and tox rounds, set the color of the weapon. When enabled, a weapon with one of these traits will always use that color. When disabled, adding the trait will select its color, but any other color can be picked instead. Default: {0}. -->
   <UWU_EnforceTraitColorsDesc>Algumas características, como a incrustação de ouro e a munição tóxica, definem a cor da arma. Quando ativado, uma arma com uma dessas características sempre usará essa cor. Quando desativado, adicionar a característica selecionará a cor dela, mas qualquer outra cor poderá ser escolhida. Padrão: {0}.</UWU_EnforceTraitColorsDesc>
-  <!-- EN: Enforce trait count limit -->
-  <UWU_EnforceMaxTraitLimit>Aplicar limite de número de características</UWU_EnforceMaxTraitLimit>
-  <!-- EN: Unique weapons found in the world never have more than three traits. When enabled, the same limit will apply to customization. When disabled, a weapon can have any number of traits that do not conflict. Default: {0}. -->
-  <UWU_EnforceMaxTraitLimitDesc>Armas únicas encontradas no mundo nunca têm mais de três características. Quando ativado, o mesmo limite valerá para a personalização. Quando desativado, uma arma pode ter qualquer número de características que não entrem em conflito. Padrão: {0}.</UWU_EnforceMaxTraitLimitDesc>
   <!-- EN: Enforce lone trait restrictions -->
   <UWU_EnforceSoleTrait>Aplicar restrições de característica isolada</UWU_EnforceSoleTrait>
   <!-- EN: Some traits never appear as the only trait on a unique weapon found in the world. When enabled, the same restriction will apply to customization. Default: {0}. -->
   <UWU_EnforceSoleTraitDesc>Algumas características nunca aparecem como a única característica de uma arma única encontrada no mundo. Quando ativado, a mesma restrição valerá para a personalização. Padrão: {0}.</UWU_EnforceSoleTraitDesc>
+  <!-- EN: Trait count limit -->
+  <UWU_TraitLimit>Limite de número de características</UWU_TraitLimit>
+  <!-- EN: The number of traits a weapon can have. -->
+  <UWU_TraitLimitDesc>O número de características que uma arma pode ter.</UWU_TraitLimitDesc>
+  <!-- EN: Three traits -->
+  <UWU_TraitLimitVanilla>Três características</UWU_TraitLimitVanilla>
+  <!-- EN: Unique weapons found in the world never have more than three traits. The same limit will apply to customization. -->
+  <UWU_TraitLimitVanillaDesc>Armas únicas encontradas no mundo nunca têm mais de três características. O mesmo limite valerá para a personalização.</UWU_TraitLimitVanillaDesc>
+  <!-- {0} = the limit for each quality, awful first, slash-separated, e.g. 0/0/0/1/2/3/3 -->
+  <!-- EN: Based on the weapon's quality ({0}) -->
+  <UWU_TraitLimitByQuality>Com base na qualidade da arma ({0})</UWU_TraitLimitByQuality>
+  <!-- {0} = comma-separated list of quality entries, each formatted with UWU_TraitLimitQualityEntry, {1} = good (the lowest quality that can have a trait) -->
+  <!-- EN: Weapons of higher quality can have more traits: {0}. A weapon below {1} quality cannot be given any traits. -->
+  <UWU_TraitLimitByQualityDesc>Armas de qualidade mais alta podem ter mais características: {0}. Uma arma abaixo da qualidade {1} não pode receber nenhuma característica.</UWU_TraitLimitByQualityDesc>
+  <!-- {0} = quality (lowercase), {1} = the number of traits it allows -->
+  <!-- EN: {0} {1} -->
+  <UWU_TraitLimitQualityEntry>{0} {1}</UWU_TraitLimitQualityEntry>
+  <!-- EN: Unlimited -->
+  <UWU_TraitLimitUnlimited>Ilimitado</UWU_TraitLimitUnlimited>
+  <!-- EN: A weapon can have any number of traits that do not conflict. -->
+  <UWU_TraitLimitUnlimitedDesc>Uma arma pode ter qualquer número de características que não entrem em conflito.</UWU_TraitLimitUnlimitedDesc>
   <!-- EN: Restrict available traits to discovered weapons -->
   <UWU_RestrictTraitsToDiscovered>Restringir as características disponíveis às armas descobertas</UWU_RestrictTraitsToDiscovered>
   <!-- "fogged" follows ShuttleCannotLand_Fogged = "area ainda nao descoberta"

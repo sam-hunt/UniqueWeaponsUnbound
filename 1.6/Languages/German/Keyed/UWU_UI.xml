@@ -370,14 +370,31 @@
   <UWU_EnforceTraitColors>Merkmalsfarben erzwingen</UWU_EnforceTraitColors>
   <!-- EN: Some traits, such as gold inlay and tox rounds, set the color of the weapon. When enabled, a weapon with one of these traits will always use that color. When disabled, adding the trait will select its color, but any other color can be picked instead. Default: {0}. -->
   <UWU_EnforceTraitColorsDesc>Manche Merkmale, etwa 'vergoldet' und 'Giftmunition', legen die Farbe der Waffe fest. Wenn aktiviert, hat eine Waffe mit einem solchen Merkmal immer diese Farbe. Wenn deaktiviert, wählt das Hinzufügen des Merkmals zwar dessen Farbe aus, es kann aber stattdessen jede andere Farbe gewählt werden. Standard: {0}.</UWU_EnforceTraitColorsDesc>
-  <!-- EN: Enforce trait count limit -->
-  <UWU_EnforceMaxTraitLimit>Obergrenze für Merkmalsanzahl erzwingen</UWU_EnforceMaxTraitLimit>
-  <!-- EN: Unique weapons found in the world never have more than three traits. When enabled, the same limit will apply to customization. When disabled, a weapon can have any number of traits that do not conflict. Default: {0}. -->
-  <UWU_EnforceMaxTraitLimitDesc>Einzigartige Waffen, die in der Welt gefunden werden, haben nie mehr als drei Merkmale. Wenn aktiviert, gilt dieselbe Grenze bei der Anpassung. Wenn deaktiviert, kann eine Waffe beliebig viele Merkmale haben, die sich nicht widersprechen. Standard: {0}.</UWU_EnforceMaxTraitLimitDesc>
   <!-- EN: Enforce lone trait restrictions -->
   <UWU_EnforceSoleTrait>Einschränkungen für Einzelmerkmale erzwingen</UWU_EnforceSoleTrait>
   <!-- EN: Some traits never appear as the only trait on a unique weapon found in the world. When enabled, the same restriction will apply to customization. Default: {0}. -->
   <UWU_EnforceSoleTraitDesc>Manche Merkmale kommen auf einzigartigen Waffen, die in der Welt gefunden werden, nie als einziges Merkmal vor. Wenn aktiviert, gilt dieselbe Einschränkung bei der Anpassung. Standard: {0}.</UWU_EnforceSoleTraitDesc>
+  <!-- EN: Trait count limit -->
+  <UWU_TraitLimit>Obergrenze für Merkmalsanzahl</UWU_TraitLimit>
+  <!-- EN: The number of traits a weapon can have. -->
+  <UWU_TraitLimitDesc>Die Anzahl an Merkmalen, die eine Waffe haben kann.</UWU_TraitLimitDesc>
+  <!-- EN: Three traits -->
+  <UWU_TraitLimitVanilla>Drei Merkmale</UWU_TraitLimitVanilla>
+  <!-- EN: Unique weapons found in the world never have more than three traits. The same limit will apply to customization. -->
+  <UWU_TraitLimitVanillaDesc>Einzigartige Waffen, die in der Welt gefunden werden, haben nie mehr als drei Merkmale. Dieselbe Grenze gilt bei der Anpassung.</UWU_TraitLimitVanillaDesc>
+  <!-- {0} = the limit for each quality, awful first, slash-separated, e.g. 0/0/0/1/2/3/3 -->
+  <!-- EN: Based on the weapon's quality ({0}) -->
+  <UWU_TraitLimitByQuality>Basierend auf der Qualität der Waffe ({0})</UWU_TraitLimitByQuality>
+  <!-- {0} = comma-separated list of quality entries, each formatted with UWU_TraitLimitQualityEntry, {1} = good (the lowest quality that can have a trait) -->
+  <!-- EN: Weapons of higher quality can have more traits: {0}. A weapon below {1} quality cannot be given any traits. -->
+  <UWU_TraitLimitByQualityDesc>Waffen höherer Qualität können mehr Merkmale haben: {0}. Eine Waffe unterhalb von Qualität {1} kann keine Merkmale erhalten.</UWU_TraitLimitByQualityDesc>
+  <!-- {0} = quality (lowercase), {1} = the number of traits it allows -->
+  <!-- EN: {0} {1} -->
+  <UWU_TraitLimitQualityEntry>{0} {1}</UWU_TraitLimitQualityEntry>
+  <!-- EN: Unlimited -->
+  <UWU_TraitLimitUnlimited>Unbegrenzt</UWU_TraitLimitUnlimited>
+  <!-- EN: A weapon can have any number of traits that do not conflict. -->
+  <UWU_TraitLimitUnlimitedDesc>Eine Waffe kann beliebig viele Merkmale haben, die sich nicht widersprechen.</UWU_TraitLimitUnlimitedDesc>
   <!-- EN: Restrict available traits to discovered weapons -->
   <UWU_RestrictTraitsToDiscovered>Verfügbare Merkmale auf entdeckte Waffen beschränken</UWU_RestrictTraitsToDiscovered>
   <!-- EN: When enabled, only traits found on unique weapons on your maps or in your caravans can be added. Weapons hidden by fog, sealed away or carried by hostiles do not count. When disabled, every trait can be added. Default: {0}. -->

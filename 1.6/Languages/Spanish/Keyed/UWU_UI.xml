@@ -392,14 +392,31 @@
   <UWU_EnforceTraitColors>Aplicar los colores de los rasgos</UWU_EnforceTraitColors>
   <!-- EN: Some traits, such as gold inlay and tox rounds, set the color of the weapon. When enabled, a weapon with one of these traits will always use that color. When disabled, adding the trait will select its color, but any other color can be picked instead. Default: {0}. -->
   <UWU_EnforceTraitColorsDesc>Algunos rasgos, como la incrustación de oro y las balas tóxicas, determinan el color del arma. Si está activado, un arma con uno de estos rasgos siempre usará ese color. Si está desactivado, al añadir el rasgo se seleccionará su color, pero se podrá elegir cualquier otro. Por defecto: {0}.</UWU_EnforceTraitColorsDesc>
-  <!-- EN: Enforce trait count limit -->
-  <UWU_EnforceMaxTraitLimit>Aplicar el límite de número de rasgos</UWU_EnforceMaxTraitLimit>
-  <!-- EN: Unique weapons found in the world never have more than three traits. When enabled, the same limit will apply to customization. When disabled, a weapon can have any number of traits that do not conflict. Default: {0}. -->
-  <UWU_EnforceMaxTraitLimitDesc>Las armas únicas que se encuentran en el mundo nunca tienen más de tres rasgos. Si está activado, el mismo límite se aplicará a la personalización. Si está desactivado, un arma podrá tener cualquier número de rasgos que no entren en conflicto. Por defecto: {0}.</UWU_EnforceMaxTraitLimitDesc>
   <!-- EN: Enforce lone trait restrictions -->
   <UWU_EnforceSoleTrait>Aplicar las restricciones de rasgo en solitario</UWU_EnforceSoleTrait>
   <!-- EN: Some traits never appear as the only trait on a unique weapon found in the world. When enabled, the same restriction will apply to customization. Default: {0}. -->
   <UWU_EnforceSoleTraitDesc>Algunos rasgos nunca aparecen como único rasgo de un arma única hallada en el mundo. Si está activado, la misma restricción se aplicará a la personalización. Por defecto: {0}.</UWU_EnforceSoleTraitDesc>
+  <!-- EN: Trait count limit -->
+  <UWU_TraitLimit>Límite de número de rasgos</UWU_TraitLimit>
+  <!-- EN: The number of traits a weapon can have. -->
+  <UWU_TraitLimitDesc>El número de rasgos que puede tener un arma.</UWU_TraitLimitDesc>
+  <!-- EN: Three traits -->
+  <UWU_TraitLimitVanilla>Tres rasgos</UWU_TraitLimitVanilla>
+  <!-- EN: Unique weapons found in the world never have more than three traits. The same limit will apply to customization. -->
+  <UWU_TraitLimitVanillaDesc>Las armas únicas que se encuentran en el mundo nunca tienen más de tres rasgos. El mismo límite se aplicará a la personalización.</UWU_TraitLimitVanillaDesc>
+  <!-- {0} = the limit for each quality, awful first, slash-separated, e.g. 0/0/0/1/2/3/3 -->
+  <!-- EN: Based on the weapon's quality ({0}) -->
+  <UWU_TraitLimitByQuality>Según la calidad del arma ({0})</UWU_TraitLimitByQuality>
+  <!-- {0} = comma-separated list of quality entries, each formatted with UWU_TraitLimitQualityEntry, {1} = good (the lowest quality that can have a trait) -->
+  <!-- EN: Weapons of higher quality can have more traits: {0}. A weapon below {1} quality cannot be given any traits. -->
+  <UWU_TraitLimitByQualityDesc>Las armas de mayor calidad pueden tener más rasgos: {0}. Un arma por debajo de calidad {1} no puede recibir ningún rasgo.</UWU_TraitLimitByQualityDesc>
+  <!-- {0} = quality (lowercase), {1} = the number of traits it allows -->
+  <!-- EN: {0} {1} -->
+  <UWU_TraitLimitQualityEntry>{0} {1}</UWU_TraitLimitQualityEntry>
+  <!-- EN: Unlimited -->
+  <UWU_TraitLimitUnlimited>Sin límite</UWU_TraitLimitUnlimited>
+  <!-- EN: A weapon can have any number of traits that do not conflict. -->
+  <UWU_TraitLimitUnlimitedDesc>Un arma puede tener cualquier número de rasgos que no entren en conflicto.</UWU_TraitLimitUnlimitedDesc>
   <!-- EN: Restrict available traits to discovered weapons -->
   <UWU_RestrictTraitsToDiscovered>Limitar los rasgos disponibles a las armas descubiertas</UWU_RestrictTraitsToDiscovered>
   <!-- EN: When enabled, only traits found on unique weapons on your maps or in your caravans can be added. Weapons hidden by fog, sealed away or carried by hostiles do not count. When disabled, every trait can be added. Default: {0}. -->
