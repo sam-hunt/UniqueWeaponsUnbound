@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- Entries are short one-liners ready to paste as Steam Workshop change notes: what changed for the player, no rationale, no def names, no sub-bullets. -->
 
+## [1.9.0] - 2026-12-08
+
+### Added
+
+- Trait count limit can now scale with weapon quality.
+- Dev mode: a free, instant customize button in god mode.
+
+### Changed
+
+- Settings that need a missing DLC or mod are shown locked instead of hidden.
+- Tidier settings layout.
+- Translations updated for every language.
+
+### Fixed
+
+- Weapons in containers such as outfit stands now count as discovered.
+- Confirm no longer starts enabled on an unchanged weapon.
+- Royalty techprint requirement no longer lost after a language switch.
+
 ## [1.8.0] - 2026-11-26
 
 ### Added
@@ -273,6 +292,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Support for unique weapons without a base weapon variant
 - Full localization support — all UI strings extracted into keyed files
 
+[1.9.0]: https://github.com/sam-hunt/UniqueWeaponsUnbound/releases/tag/v1.9.0
 [1.8.0]: https://github.com/sam-hunt/UniqueWeaponsUnbound/releases/tag/v1.8.0
 [1.7.2]: https://github.com/sam-hunt/UniqueWeaponsUnbound/releases/tag/v1.7.2
 [1.7.1]: https://github.com/sam-hunt/UniqueWeaponsUnbound/releases/tag/v1.7.1
