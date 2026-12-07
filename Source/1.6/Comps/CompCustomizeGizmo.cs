@@ -65,32 +65,55 @@ namespace UniqueWeaponsUnbound
 
         public override IEnumerable<Gizmo> CompGetGizmosExtra()
         {
-            // Analysis is wrapped in a try/catch helper because an uncaught
+            // Each build is wrapped in a try/catch helper because an uncaught
             // throw here would propagate into vanilla's gizmo iterator and
             // break selection rendering on the host Thing, including the
             // gizmos contributed by its other comps.
-            Gizmo customize = TryBuildCustomizeGizmo(parent);
+            Gizmo customize = TryBuildGizmo(parent, BuildCustomizeGizmo, "Customize");
             if (customize != null)
                 yield return customize;
+
+            // Dev mode plus god mode adds a second, separate gizmo after the
+            // real one, the way vanilla's own DEV: gizmos sit beside the
+            // command they shortcut (CompHackable's Hack and "DEV: Complete
+            // hack"). It never replaces the real gizmo, so the job flow stays
+            // reachable and testable with god mode on.
+            if (DebugSettings.ShowDevGizmos)
+            {
+                Gizmo godMode = TryBuildGizmo(parent, BuildGodModeGizmo, "God-mode customize");
+                if (godMode != null)
+                    yield return godMode;
+            }
         }
 
-        private static Gizmo TryBuildCustomizeGizmo(Thing parent)
+        private static Gizmo TryBuildGizmo(Thing parent, Func<Thing, Gizmo> build, string what)
         {
             try
             {
-                return BuildCustomizeGizmo(parent);
+                return build(parent);
             }
             catch (Exception ex)
             {
-                // ErrorOnce keyed by defName so a recurring per-frame failure
-                // on a selected weapon doesn't flood the log.
+                // ErrorOnce keyed by gizmo and defName so a recurring
+                // per-frame failure on a selected weapon doesn't flood the log.
                 string defName = parent?.def?.defName ?? "(null)";
                 Log.ErrorOnce(
-                    "[Unique Weapons Unbound] Customize gizmo failed for "
+                    "[Unique Weapons Unbound] " + what + " gizmo failed for "
                         + defName + ": " + ex,
-                    ("UWU_GizmoFail_" + defName).GetHashCode());
+                    ("UWU_GizmoFail_" + what + "_" + defName).GetHashCode());
                 return null;
             }
+        }
+
+        // Shared by both gizmos. Unspawned: nothing to act on. Multi-select:
+        // identical gizmos would merge into one unlabelled button that
+        // targets an arbitrary weapon from the selection (or, for the god
+        // mode one, opens a dialog per weapon), so hide them entirely
+        // instead. This also short-circuits the per-weapon rule and workbench
+        // evaluation for large drag-selections (battlefield loot).
+        private static bool HiddenForSelection(Thing parent)
+        {
+            return !parent.Spawned || MultipleWeaponsSelected();
         }
 
         private static Gizmo BuildCustomizeGizmo(Thing parent)
@@ -99,22 +122,8 @@ namespace UniqueWeaponsUnbound
             // comp, so the dev-mode "no unique variant" reason never reaches
             // the gizmo (the right-click options still show it); the other
             // HiddenUnlessDev reasons surface below as a disabled gizmo.
-            // Dev mode plus god mode short-circuits everything after the two
-            // early returns: it returns an always-enabled gizmo before any
-            // gate runs, since a god-mode edit needs no pawn or workbench.
-            if (!parent.Spawned)
+            if (HiddenForSelection(parent))
                 return null;
-
-            // Multi-select: identical customize gizmos would merge into one
-            // unlabelled button that targets an arbitrary weapon from the
-            // selection, so hide the gizmo entirely instead. This also
-            // short-circuits the per-weapon rule and workbench evaluation for
-            // large drag-selections (battlefield loot).
-            if (MultipleWeaponsSelected())
-                return null;
-
-            if (DebugSettings.ShowDevGizmos)
-                return BuildGodModeGizmo(parent);
 
             AcceptanceReport customizable = CustomizationRules.IsCustomizable(parent);
             if (!customizable.Accepted && customizable.Reason.NullOrEmpty())
@@ -173,19 +182,24 @@ namespace UniqueWeaponsUnbound
             return gizmo;
         }
 
-        // Dev-only gizmo for dev mode plus god mode. It skips every gate
-        // (IsCustomizable, craftability, skill, workbench search) on purpose:
-        // the comp is only injected into defs with a customization path, so
-        // every weapon that gets here is customizable, and god mode edits need
-        // no colonist, bench, research or ingredients.
+        // Dev-only gizmo for dev mode plus god mode, shown beside the real
+        // one. It skips every gate (IsCustomizable, craftability, skill,
+        // workbench search) on purpose: the comp is only injected into defs
+        // with a customization path, so every weapon that gets here is
+        // customizable, and god mode edits need no colonist, bench, research
+        // or ingredients. That also means it shows where the real gizmo is
+        // hidden. No icon, like nearly every vanilla DEV: gizmo (4 of 219
+        // set one, on 1.6 and 1.7 alike).
         private static Gizmo BuildGodModeGizmo(Thing parent)
         {
+            if (HiddenForSelection(parent))
+                return null;
+
             Command_Action gizmo = new Command_Action();
             gizmo.defaultLabel = "DEV: " + "UWU_CustomizeGizmoLabel".Translate();
             gizmo.defaultDesc = "God mode opens the customization dialog directly. "
                 + "Changes are free and apply immediately, with no colonist, "
                 + "workbench, research or ingredients involved.";
-            gizmo.icon = UWU_Textures.Customize;
             gizmo.action = delegate
             {
                 try
