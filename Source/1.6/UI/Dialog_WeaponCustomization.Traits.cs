@@ -198,7 +198,7 @@ namespace UniqueWeaponsUnbound
         {
             Rect rowRect = new Rect(x, curY, width, TraitRowHeight);
             string rejection = GetProgressionRejection(trait)
-                ?? TraitValidationUtility.GetRejectionReason(desiredTraits, trait);
+                ?? TraitValidationUtility.GetRejectionReason(desiredTraits, trait, maxTraits);
             bool isSelected = desiredTraits.Contains(trait);
             bool isDisabled = rejection != null;
             bool isClickable = isSelected || !isDisabled;

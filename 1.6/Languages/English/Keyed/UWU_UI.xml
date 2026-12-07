@@ -215,10 +215,20 @@
   <UWU_EnableStructureColorsDesc>Show the structure color palette in the weapon customization color picker. Default: {0}.</UWU_EnableStructureColorsDesc>
   <UWU_EnforceTraitColors>Enforce trait colors</UWU_EnforceTraitColors>
   <UWU_EnforceTraitColorsDesc>Some traits, such as gold inlay and tox rounds, set the color of the weapon. When enabled, a weapon with one of these traits will always use that color. When disabled, adding the trait will select its color, but any other color can be picked instead. Default: {0}.</UWU_EnforceTraitColorsDesc>
-  <UWU_EnforceMaxTraitLimit>Enforce trait count limit</UWU_EnforceMaxTraitLimit>
-  <UWU_EnforceMaxTraitLimitDesc>Unique weapons found in the world never have more than three traits. When enabled, the same limit will apply to customization. When disabled, a weapon can have any number of traits that do not conflict. Default: {0}.</UWU_EnforceMaxTraitLimitDesc>
   <UWU_EnforceSoleTrait>Enforce lone trait restrictions</UWU_EnforceSoleTrait>
   <UWU_EnforceSoleTraitDesc>Some traits never appear as the only trait on a unique weapon found in the world. When enabled, the same restriction will apply to customization. Default: {0}.</UWU_EnforceSoleTraitDesc>
+  <UWU_TraitLimit>Trait count limit</UWU_TraitLimit>
+  <UWU_TraitLimitDesc>The number of traits a weapon can have.</UWU_TraitLimitDesc>
+  <UWU_TraitLimitVanilla>Three traits</UWU_TraitLimitVanilla>
+  <UWU_TraitLimitVanillaDesc>Unique weapons found in the world never have more than three traits. The same limit will apply to customization.</UWU_TraitLimitVanillaDesc>
+  <!-- {0} = the limit for each quality, awful first, slash-separated, e.g. 0/0/0/1/2/3/3 -->
+  <UWU_TraitLimitByQuality>Based on the weapon's quality ({0})</UWU_TraitLimitByQuality>
+  <!-- {0} = comma-separated list of quality entries, each formatted with UWU_TraitLimitQualityEntry, {1} = good (the lowest quality that can have a trait) -->
+  <UWU_TraitLimitByQualityDesc>Weapons of higher quality can have more traits: {0}. A weapon below {1} quality cannot be given any traits.</UWU_TraitLimitByQualityDesc>
+  <!-- {0} = quality (lowercase), {1} = the number of traits it allows -->
+  <UWU_TraitLimitQualityEntry>{0} {1}</UWU_TraitLimitQualityEntry>
+  <UWU_TraitLimitUnlimited>Unlimited</UWU_TraitLimitUnlimited>
+  <UWU_TraitLimitUnlimitedDesc>A weapon can have any number of traits that do not conflict.</UWU_TraitLimitUnlimitedDesc>
   <UWU_RestrictTraitsToDiscovered>Restrict available traits to discovered weapons</UWU_RestrictTraitsToDiscovered>
   <UWU_RestrictTraitsToDiscoveredDesc>When enabled, only traits found on unique weapons on your maps or in your caravans can be added. Weapons hidden by fog, sealed away or carried by hostiles do not count. When disabled, every trait can be added. Default: {0}.</UWU_RestrictTraitsToDiscoveredDesc>
   <UWU_EnableGroundCustomization>Enable ground weapon right-click menu</UWU_EnableGroundCustomization>

@@ -889,7 +889,7 @@ parent.TryGetComp<CompQuality>()?.SetQuality(
     ArtGeneratedReason.Colony);
 ```
 
-`QualityGenerator.Super` generates quality in the Excellent–Legendary range (weighted toward Masterwork).
+`QualityGenerator.Super` generates only Masterwork or Legendary: `GenerateQualitySuper()` is `GenerateFromGaussian(1f, max: Legendary, center: Masterwork, min: Masterwork)`, a gaussian around 5.5 clamped to [5, 6], so roughly two in three roll Masterwork (decompile-verified on 1.6 and 1.7; an earlier version of this note said Excellent–Legendary, which was wrong). `TraitLimitRules`' by-quality table relies on this: both qualities sit at vanilla's three traits, so no generated unique starts above its limit.
 
 ### Can We Offer Quality Control?
 

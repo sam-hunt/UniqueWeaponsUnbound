@@ -63,6 +63,21 @@ namespace UniqueWeaponsUnbound
                 return "UWU_RequiresMinimumQuality".Translate(minQuality.GetLabel());
             }
 
+            // Under the by-quality trait limit a weapon that is not unique and
+            // whose quality allows no traits has nothing to customize: the
+            // name, texture and color all live on the unique comp. Reported as
+            // the quality requirement it amounts to. A weapon that is already
+            // unique stays customizable at any quality, so its traits can
+            // still be removed and its cosmetics changed. Checked after the
+            // minimum quality, which blocks outright and names its own
+            // threshold.
+            if (!WeaponRegistry.IsUniqueWeapon(def)
+                && TraitLimitRules.MaxTraitsFor(weapon) == 0)
+            {
+                return "UWU_RequiresMinimumQuality".Translate(
+                    TraitLimitRules.LowestQualityWithTraits.GetLabel());
+            }
+
             return true;
         }
 

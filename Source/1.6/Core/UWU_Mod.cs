@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using UniqueWeaponsUnbound.HaulPlanning;
@@ -328,16 +329,13 @@ namespace UniqueWeaponsUnbound
             listing.Gap();
 
             listing.CheckboxLabeled(
-                "UWU_EnforceMaxTraitLimit".Translate(),
-                ref Settings.enforceMaxTraitLimit,
-                "UWU_EnforceMaxTraitLimitDesc".Translate(StateWord(Defaults.enforceMaxTraitLimit)).Resolve());
-
-            listing.Gap();
-
-            listing.CheckboxLabeled(
                 "UWU_EnforceSoleTrait".Translate(),
                 ref Settings.enforceCanGenerateAlone,
                 "UWU_EnforceSoleTraitDesc".Translate(StateWord(Defaults.enforceCanGenerateAlone)).Resolve());
+
+            listing.Gap();
+
+            DrawTraitLimitSettings(listing);
 
             listing.Gap(60f);
 
@@ -519,6 +517,70 @@ namespace UniqueWeaponsUnbound
 
             listing.ColumnWidth += SkillCheckLabelIndent;
             listing.Outdent(SkillCheckLabelIndent);
+        }
+
+        // The trait count limit, a radio group that closes the Miscellaneous
+        // section so its rows do not split the checkboxes above. The
+        // by-quality row's label and tooltip are built from the rule table
+        // (see QualityLimitLevels and QualityLimitSummary), so the text cannot
+        // drift from what TraitLimitRules enforces.
+        private const float TraitLimitOptionIndent = 16f;
+
+        private static void DrawTraitLimitSettings(Listing_Standard listing)
+        {
+            listing.Label("UWU_TraitLimit".Translate(),
+                tooltip: "UWU_TraitLimitDesc".Translate());
+            listing.Gap(4f);
+
+            DrawTraitLimitOption(listing, TraitLimitMode.Vanilla,
+                "UWU_TraitLimitVanilla".Translate() + "UWU_DefaultSuffix".Translate(),
+                "UWU_TraitLimitVanillaDesc".Translate());
+            DrawTraitLimitOption(listing, TraitLimitMode.ByQuality,
+                "UWU_TraitLimitByQuality".Translate(QualityLimitLevels()),
+                "UWU_TraitLimitByQualityDesc".Translate(
+                    QualityLimitSummary(),
+                    TraitLimitRules.LowestQualityWithTraits.GetLabel()));
+            DrawTraitLimitOption(listing, TraitLimitMode.Unlimited,
+                "UWU_TraitLimitUnlimited".Translate(),
+                "UWU_TraitLimitUnlimitedDesc".Translate());
+        }
+
+        private static void DrawTraitLimitOption(
+            Listing_Standard listing, TraitLimitMode mode, string label, string tooltip)
+        {
+            if (DrawRadioOption(listing, label, tooltip,
+                active: Settings.traitLimitMode == mode, enabled: true,
+                tabIn: TraitLimitOptionIndent))
+            {
+                Settings.traitLimitMode = mode;
+            }
+        }
+
+        // The by-quality limits compressed for the radio label
+        // ("0/0/0/1/2/3/3"), awful first. Every quality is listed, zeroes
+        // included, so the row reads as one entry per quality the way the
+        // tech-level skill row reads as one per tech level.
+        private static string QualityLimitLevels()
+        {
+            var parts = new List<string>();
+            foreach (QualityCategory quality in QualityUtility.AllQualityCategories)
+                parts.Add(TraitLimitRules.QualityLimit(quality).ToString());
+            return string.Join("/", parts);
+        }
+
+        // The same table spelled out for the tooltip ("good 1, excellent 2,
+        // ..."), from the lowest quality that can hold a trait; the tooltip
+        // covers the qualities below it in a sentence of their own.
+        private static string QualityLimitSummary()
+        {
+            var parts = new List<string>();
+            foreach (QualityCategory quality in QualityUtility.AllQualityCategories)
+            {
+                int limit = TraitLimitRules.QualityLimit(quality);
+                if (limit > 0)
+                    parts.Add("UWU_TraitLimitQualityEntry".Translate(quality.GetLabel(), limit));
+            }
+            return string.Join(", ", parts);
         }
 
         private static void DrawSubjectOption(

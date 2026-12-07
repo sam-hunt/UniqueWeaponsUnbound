@@ -10,8 +10,6 @@ namespace UniqueWeaponsUnbound
     // needed.
     public static class TraitValidationUtility
     {
-        public const int MaxTraits = 3;
-
         // Returns all weapon traits compatible with the given unique weapon
         // def's categories, excluding BladeLink (Royalty persona) traits. This
         // is the full list shown in the UI — individual traits may still be
@@ -37,14 +35,17 @@ namespace UniqueWeaponsUnbound
         }
 
         // Returns null if the candidate trait can be added to the desired trait
-        // set, or a human-readable rejection reason if it cannot.
+        // set, or a human-readable rejection reason if it cannot. maxTraits is
+        // the weapon's limit from TraitLimitRules. A set already at or over it
+        // (a weapon customized under a looser setting) takes no additions
+        // until enough traits are removed; nothing forces a removal.
         public static string GetRejectionReason(
-            List<WeaponTraitDef> desiredTraits, WeaponTraitDef candidate)
+            List<WeaponTraitDef> desiredTraits, WeaponTraitDef candidate, int maxTraits)
         {
             if (desiredTraits.Contains(candidate))
                 return "UWU_AlreadyApplied".Translate();
 
-            if (UWU_Mod.Settings.enforceMaxTraitLimit && desiredTraits.Count >= MaxTraits)
+            if (desiredTraits.Count >= maxTraits)
                 return "UWU_MaxTraitsReached".Translate();
 
             foreach (WeaponTraitDef existing in desiredTraits)

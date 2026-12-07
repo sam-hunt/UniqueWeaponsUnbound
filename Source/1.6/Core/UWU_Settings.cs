@@ -37,8 +37,8 @@ namespace UniqueWeaponsUnbound
         public bool enableIdeologyColors = true;
         public bool enableStructureColors = true;
         public bool enforceTraitColors = true;
-        public bool enforceMaxTraitLimit = true;
         public bool enforceCanGenerateAlone;
+        public TraitLimitMode traitLimitMode = TraitLimitMode.Vanilla;
 
         public void ResetToDefaults()
         {
@@ -68,8 +68,8 @@ namespace UniqueWeaponsUnbound
             enableIdeologyColors = true;
             enableStructureColors = true;
             enforceTraitColors = true;
-            enforceMaxTraitLimit = true;
             enforceCanGenerateAlone = false;
+            traitLimitMode = TraitLimitMode.Vanilla;
         }
 
         public override void ExposeData()
@@ -101,8 +101,24 @@ namespace UniqueWeaponsUnbound
             Scribe_Values.Look(ref enableIdeologyColors, "enableIdeologyColors", true);
             Scribe_Values.Look(ref enableStructureColors, "enableStructureColors", true);
             Scribe_Values.Look(ref enforceTraitColors, "enforceTraitColors", true);
-            Scribe_Values.Look(ref enforceMaxTraitLimit, "enforceMaxTraitLimit", true);
             Scribe_Values.Look(ref enforceCanGenerateAlone, "enforceCanGenerateAlone");
+            Scribe_Values.Look(ref traitLimitMode, "traitLimitMode", TraitLimitMode.Vanilla);
+
+            // Migration: through v1.8.0 the limit was a checkbox,
+            // enforceMaxTraitLimit, on by default, which traitLimitMode
+            // replaced. Read-only and deliberately outside the settings
+            // triple: the old node is never written again, so it is gone the
+            // first time the settings window closes, and until then every
+            // load maps it the same way. Only "false" was ever stored (Look
+            // omits a value equal to its default), and a file holding it
+            // predates traitLimitMode, so the two nodes never meet.
+            if (Scribe.mode == LoadSaveMode.LoadingVars)
+            {
+                bool enforceMaxTraitLimit = true;
+                Scribe_Values.Look(ref enforceMaxTraitLimit, "enforceMaxTraitLimit", true);
+                if (!enforceMaxTraitLimit)
+                    traitLimitMode = TraitLimitMode.Unlimited;
+            }
         }
     }
 }
