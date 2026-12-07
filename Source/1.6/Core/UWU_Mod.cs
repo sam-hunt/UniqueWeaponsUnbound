@@ -70,7 +70,7 @@ namespace UniqueWeaponsUnbound
 
             listing.Gap();
 
-            BeginSection(listing, "UWU_SettingsProgression".Translate(), 12f);
+            BeginSection(listing, "UWU_SettingsProgression".Translate());
 
             listing.CheckboxLabeled(
                 "UWU_RestrictTraitsToDiscovered".Translate(),
@@ -78,16 +78,15 @@ namespace UniqueWeaponsUnbound
                 "UWU_RestrictTraitsToDiscoveredDesc".Translate(StateWord(Defaults.restrictTraitsToDiscovered)).Resolve());
 
             EndSection(listing);
-            listing.Gap(18.0f);
 
-            BeginSection(listing, "UWU_SettingsTraitCosts".Translate(), 12f);
+            BeginSection(listing, "UWU_SettingsTraitCosts".Translate());
 
             listing.CheckboxLabeled(
                 "UWU_UseRecipeBaseCost".Translate(),
                 ref Settings.useRecipeBaseCost,
                 "UWU_UseRecipeBaseCostDesc".Translate(StateWord(Defaults.useRecipeBaseCost)).Resolve());
 
-            listing.Gap();
+            listing.Gap(RowGap);
 
             string costPct = PercentText(Settings.traitCostMultiplier);
             string costLabel = "UWU_TraitCostMultiplier".Translate(costPct);
@@ -95,8 +94,10 @@ namespace UniqueWeaponsUnbound
                 costLabel += "UWU_DefaultSuffix".Translate();
             listing.Label(costLabel, tooltip: "UWU_TraitCostMultiplierDesc".Translate(
                 PercentText(Defaults.traitCostMultiplier)));
-            Settings.traitCostMultiplier = listing.Slider(Settings.traitCostMultiplier, 0f, 5f);
+            Settings.traitCostMultiplier = SliderRow(listing, Settings.traitCostMultiplier, 0f, 5f);
             Settings.traitCostMultiplier = Mathf.Round(Settings.traitCostMultiplier * 20f) / 20f;
+
+            listing.Gap(RowGap);
 
             bool costsFree = Settings.traitCostMultiplier == 0f;
             string refundPct = PercentText(Settings.traitRefundRate);
@@ -112,11 +113,11 @@ namespace UniqueWeaponsUnbound
             {
                 listing.Label(refundLabel, tooltip: "UWU_TraitRefundRateDesc".Translate(
                     PercentText(Defaults.traitRefundRate)));
-                Settings.traitRefundRate = listing.Slider(Settings.traitRefundRate, 0f, 1f);
+                Settings.traitRefundRate = SliderRow(listing, Settings.traitRefundRate, 0f, 1f);
                 Settings.traitRefundRate = Mathf.Round(Settings.traitRefundRate * 20f) / 20f;
             }
 
-            listing.Gap();
+            listing.Gap(RowGap);
 
             string rarityCapText = Settings.rarityCostCap.ToString("0.##");
             string rarityCapLabel = "UWU_RarityCostCap".Translate(rarityCapText);
@@ -131,11 +132,11 @@ namespace UniqueWeaponsUnbound
             {
                 listing.Label(rarityCapLabel, tooltip: "UWU_RarityCostCapDesc".Translate(
                     Defaults.rarityCostCap.ToString("0.##")));
-                Settings.rarityCostCap = listing.Slider(Settings.rarityCostCap, 1f, 4f);
+                Settings.rarityCostCap = SliderRow(listing, Settings.rarityCostCap, 1f, 4f);
                 Settings.rarityCostCap = Mathf.Round(Settings.rarityCostCap * 4f) / 4f;
             }
 
-            listing.Gap();
+            listing.Gap(RowGap);
 
             string floorPct = PercentText(Settings.complexityFloorScale);
             string floorLabel = "UWU_ComplexityFloorScale".Translate(floorPct);
@@ -150,14 +151,13 @@ namespace UniqueWeaponsUnbound
             {
                 listing.Label(floorLabel, tooltip: "UWU_ComplexityFloorScaleDesc".Translate(
                     PercentText(Defaults.complexityFloorScale)));
-                Settings.complexityFloorScale = listing.Slider(Settings.complexityFloorScale, 0f, 2f);
+                Settings.complexityFloorScale = SliderRow(listing, Settings.complexityFloorScale, 0f, 2f);
                 Settings.complexityFloorScale = Mathf.Round(Settings.complexityFloorScale * 20f) / 20f;
             }
 
             EndSection(listing);
-            listing.Gap(18.0f);
 
-            BeginSection(listing, "UWU_SettingsPrerequisites".Translate(), 6f);
+            BeginSection(listing, "UWU_SettingsPrerequisites".Translate());
 
             string qualityLabel = "UWU_MinimumQuality".Translate(Settings.minimumQuality.GetLabel());
             if (Settings.minimumQuality == Defaults.minimumQuality)
@@ -167,17 +167,17 @@ namespace UniqueWeaponsUnbound
             listing.Label(qualityLabel, tooltip: "UWU_MinimumQualityDesc".Translate(
                 Defaults.minimumQuality.GetLabel()));
             float qualityValue = (int)Settings.minimumQuality;
-            qualityValue = listing.Slider(qualityValue, 0f, (int)QualityCategory.Legendary);
+            qualityValue = SliderRow(listing, qualityValue, 0f, (int)QualityCategory.Legendary);
             Settings.minimumQuality = (QualityCategory)Mathf.RoundToInt(qualityValue);
 
-            listing.Gap();
+            listing.Gap(RowGap);
 
             listing.CheckboxLabeled(
                 "UWU_AllowDefConversion".Translate(),
                 ref Settings.allowDefConversion,
                 "UWU_AllowDefConversionDesc".Translate(StateWord(Defaults.allowDefConversion)).Resolve());
 
-            listing.Gap();
+            listing.Gap(RowGap);
 
             listing.CheckboxLabeled(
                 "UWU_RequireCustomizationResearch".Translate(),
@@ -188,7 +188,7 @@ namespace UniqueWeaponsUnbound
                     UWU_ResearchDefOf.UniqueFabrication.label,
                     StateWord(Defaults.requireCustomizationResearch)).Resolve());
 
-            listing.Gap();
+            listing.Gap(RowGap);
 
             listing.CheckboxLabeled(
                 "UWU_RequireRecipeResearch".Translate(),
@@ -198,21 +198,21 @@ namespace UniqueWeaponsUnbound
                     UWU_ResearchDefOf.ChargedShot.label,
                     StateWord(Defaults.requireRecipeResearch)).Resolve());
 
-            listing.Gap();
+            listing.Gap(RowGap);
 
             listing.CheckboxLabeled(
                 "UWU_RequireWorkbench".Translate(),
                 ref Settings.requireAppropriateWorkbench,
                 "UWU_RequireWorkbenchDesc".Translate(StateWord(Defaults.requireAppropriateWorkbench)).Resolve());
 
-            listing.Gap();
+            listing.Gap(RowGap);
 
             listing.CheckboxLabeled(
                 "UWU_AllowUncraftable".Translate(),
                 ref Settings.allowUncraftableCustomization,
                 "UWU_AllowUncraftableDesc".Translate(StateWord(Defaults.allowUncraftableCustomization)).Resolve());
 
-            listing.Gap();
+            listing.Gap(RowGap);
 
             if (Settings.allowArchotechCustomization)
             {
@@ -236,7 +236,7 @@ namespace UniqueWeaponsUnbound
                         StateWord(Defaults.allowUltratechCustomization)).Resolve());
             }
 
-            listing.Gap();
+            listing.Gap(RowGap);
 
             listing.CheckboxLabeled(
                 "UWU_AllowArchotech".Translate(),
@@ -245,14 +245,13 @@ namespace UniqueWeaponsUnbound
                     UWU_ResearchDefOf.UniqueFabrication.label,
                     StateWord(Defaults.allowArchotechCustomization)).Resolve());
 
-            listing.Gap();
+            listing.Gap(RowGap);
 
             DrawSkillCheckSettings(listing);
 
             EndSection(listing);
-            listing.Gap(24.0f);
 
-            BeginSection(listing, "UWU_SettingsHaulPlanner".Translate(), 6f);
+            BeginSection(listing, "UWU_SettingsHaulPlanner".Translate());
 
             DrawHaulPlannerOption(listing,
                 HaulPlannerKind.Sequential,
@@ -260,11 +259,15 @@ namespace UniqueWeaponsUnbound
                 "UWU_HaulPlannerSequentialDesc".Translate(),
                 enabled: true);
 
+            listing.Gap(OptionGap);
+
             DrawHaulPlannerOption(listing,
                 HaulPlannerKind.Sweep,
                 "UWU_HaulPlannerSweep".Translate() + "UWU_DefaultSuffix".Translate(),
                 "UWU_HaulPlannerSweepDesc".Translate(),
                 enabled: true);
+
+            listing.Gap(OptionGap);
 
             DrawHaulPlannerOption(listing,
                 HaulPlannerKind.Thorough,
@@ -273,16 +276,15 @@ namespace UniqueWeaponsUnbound
                 enabled: true);
 
             EndSection(listing);
-            listing.Gap(24.0f);
 
-            BeginSection(listing, "UWU_SettingsMiscellaneous".Translate(), 6f);
+            BeginSection(listing, "UWU_SettingsMiscellaneous".Translate());
 
             listing.CheckboxLabeled(
                 "UWU_EnableGroundCustomization".Translate(),
                 ref Settings.enableGroundCustomization,
                 "UWU_EnableGroundCustomizationDesc".Translate(StateWord(Defaults.enableGroundCustomization)).Resolve());
 
-            listing.Gap();
+            listing.Gap(RowGap);
 
             // Locked off without Ideology, whose palettes these are. The label
             // and tooltip name the DLC in its colour whether or not it is
@@ -301,33 +303,36 @@ namespace UniqueWeaponsUnbound
                 ref Settings.enableIdeologyColors,
                 forced: ideologyActive ? (bool?)null : false);
 
-            listing.Gap();
+            listing.Gap(RowGap);
 
             listing.CheckboxLabeled(
                 "UWU_EnableStructureColors".Translate(),
                 ref Settings.enableStructureColors,
                 "UWU_EnableStructureColorsDesc".Translate(StateWord(Defaults.enableStructureColors)).Resolve());
 
-            listing.Gap();
+            listing.Gap(RowGap);
 
             listing.CheckboxLabeled(
                 "UWU_EnforceTraitColors".Translate(),
                 ref Settings.enforceTraitColors,
                 "UWU_EnforceTraitColorsDesc".Translate(StateWord(Defaults.enforceTraitColors)).Resolve());
 
-            listing.Gap();
+            listing.Gap(RowGap);
 
             listing.CheckboxLabeled(
                 "UWU_EnforceSoleTrait".Translate(),
                 ref Settings.enforceCanGenerateAlone,
                 "UWU_EnforceSoleTraitDesc".Translate(StateWord(Defaults.enforceCanGenerateAlone)).Resolve());
 
-            listing.Gap();
+            listing.Gap(RowGap);
 
             DrawTraitLimitSettings(listing);
 
             EndSection(listing);
-            listing.Gap(60f);
+
+            // Room under the last section, so its final row scrolls clear of
+            // the bottom edge.
+            listing.Gap(SectionGap);
 
             Text.Font = prev;
             settingsHeight = listing.CurHeight;
@@ -346,20 +351,60 @@ namespace UniqueWeaponsUnbound
         // check, the trait limit options) add their own indent on top of it.
         private const float SectionIndent = 16f;
 
+        // The window's vertical rhythm, tightest first. Every gap in the
+        // listing is one of these four, and each sits between two rows, never
+        // after a row as part of drawing it, so how far a row is from its
+        // neighbour depends on how the two are related and not on which
+        // helper drew them.
+        //   OptionGap:  a radio group's label and its options, and a radio
+        //               row and the slider that belongs to it
+        //   HeadingGap: a section heading and its first row
+        //   RowGap:     one setting and the next
+        //   SectionGap: a section's last row and the next heading
+        private const float OptionGap = 4f;
+        private const float HeadingGap = 6f;
+        private const float RowGap = 12f;
+        private const float SectionGap = 30f;
+
+        // The height a slider row takes. Listing_Standard.Slider takes 22,
+        // but Widgets.HorizontalSlider draws its rail 2 to 10 down whatever
+        // rect it is given, with the handle over it at 0 to 12 (identical on
+        // 1.6 and 1.7). That leaves 12 empty under the rail where a line of
+        // text has about 6 under its baseline, so the same gap reads wider
+        // after a slider than after a checkbox. 16 leaves the rail that 6.
+        private const float SliderHeight = 16f;
+
         // A section heading, then the indent its rows share until EndSection.
         // Leaves the font at Small, which every row is drawn in.
-        private static void BeginSection(Listing_Standard listing, string heading, float gapAfter)
+        private static void BeginSection(Listing_Standard listing, string heading)
         {
             Text.Font = GameFont.Medium;
             listing.Label(heading);
             Text.Font = GameFont.Small;
-            listing.Gap(gapAfter);
+            listing.Gap(HeadingGap);
             IndentRows(listing, SectionIndent);
         }
 
         private static void EndSection(Listing_Standard listing)
         {
             OutdentRows(listing, SectionIndent);
+            listing.Gap(SectionGap);
+        }
+
+        // The rect for one slider, followed by the listing's own row spacing
+        // like every Listing_Standard row, so a slider that closes a block
+        // leaves the same space behind it as any other row would.
+        private static Rect SliderRect(Listing_Standard listing)
+        {
+            Rect rect = listing.GetRect(SliderHeight);
+            listing.Gap(listing.verticalSpacing);
+            return rect;
+        }
+
+        // Listing_Standard.Slider at this window's slider height.
+        private static float SliderRow(Listing_Standard listing, float value, float min, float max)
+        {
+            return Widgets.HorizontalSlider(SliderRect(listing), value, min, max);
         }
 
         // Listing.Indent moves only the left edge, and every row is laid out
@@ -419,13 +464,12 @@ namespace UniqueWeaponsUnbound
             if (!expanded)
                 return;
 
-            listing.Gap(8f);
+            listing.Gap(RowGap);
             IndentRows(listing, SkillCheckLabelIndent);
             float optionTab = SkillCheckOptionIndent - SkillCheckLabelIndent;
 
             listing.Label("UWU_SkillCheckSubject".Translate(),
                 tooltip: "UWU_SkillCheckSubjectDesc".Translate());
-            listing.Gap(4f);
 
             DrawSubjectOption(listing, SkillCheckSubject.None,
                 "UWU_SkillCheckSubjectNone".Translate() + "UWU_DefaultSuffix".Translate(),
@@ -440,7 +484,7 @@ namespace UniqueWeaponsUnbound
                 "UWU_SkillCheckSubjectWorld".Translate(),
                 "UWU_SkillCheckSubjectWorldDesc".Translate(), optionTab);
 
-            listing.Gap(8f);
+            listing.Gap(RowGap);
 
             bool enabled = SkillCheckRules.Enabled;
             string inertTip = "UWU_SkillCheckKindNoEffect".Translate();
@@ -453,7 +497,6 @@ namespace UniqueWeaponsUnbound
             listing.Label("UWU_SkillCheckKind".Translate(),
                 tooltip: enabled ? "UWU_SkillCheckKindDesc".Translate() : inertTip);
             GUI.color = prevColor;
-            listing.Gap(4f);
 
             if (DrawRadioOption(listing,
                 "UWU_SkillCheckKindRecipe".Translate() + "UWU_DefaultSuffix".Translate(),
@@ -517,7 +560,8 @@ namespace UniqueWeaponsUnbound
             // fallback level the permanent choice). With the group inert
             // (subject "no one") the slider is grey and non-interactive, and
             // never re-enables anything.
-            Rect sliderRect = listing.GetRect(22f);
+            listing.Gap(OptionGap);
+            Rect sliderRect = SliderRect(listing);
             sliderRect.xMin += optionTab + 12f;
             if (enabled)
             {
@@ -557,7 +601,6 @@ namespace UniqueWeaponsUnbound
         {
             listing.Label("UWU_TraitLimit".Translate(),
                 tooltip: "UWU_TraitLimitDesc".Translate());
-            listing.Gap(4f);
 
             DrawTraitLimitOption(listing, TraitLimitMode.Vanilla,
                 "UWU_TraitLimitVanilla".Translate() + "UWU_DefaultSuffix".Translate(),
@@ -711,16 +754,18 @@ namespace UniqueWeaponsUnbound
             return string.Join("/", parts);
         }
 
-        // One radio row. Disabled rows render in vanilla's subtle grey and
-        // ignore clicks (Widgets.RadioButtonLabeled still reports the click, so
-        // the enabled check lives here). Returns true when an enabled row was
-        // clicked.
+        // One radio row of a labelled group, led by the option gap so the
+        // first option sits as far under the group's label as the options sit
+        // from each other, and the last leaves nothing behind it. Disabled
+        // rows render in vanilla's subtle grey and ignore clicks
+        // (Widgets.RadioButtonLabeled still reports the click, so the enabled
+        // check lives here). Returns true when an enabled row was clicked.
         private static bool DrawRadioOption(
             Listing_Standard listing, string label, string tooltip, bool active, bool enabled,
             float tabIn = 0f)
         {
+            listing.Gap(OptionGap);
             bool clicked = listing.RadioButton(label, active, tabIn, tooltip, null, disabled: !enabled);
-            listing.Gap(4f);
             return clicked && enabled;
         }
 
@@ -733,7 +778,7 @@ namespace UniqueWeaponsUnbound
             Color prevColor = GUI.color;
             GUI.color = Color.gray;
             listing.Label(label);
-            Rect sliderRect = listing.GetRect(22f);
+            Rect sliderRect = SliderRect(listing);
             Widgets.HorizontalSlider(sliderRect, value, min, max);
             TooltipHandler.TipRegion(sliderRect, tooltip);
             GUI.color = prevColor;
@@ -777,7 +822,6 @@ namespace UniqueWeaponsUnbound
                 GUI.contentColor = prevContent;
                 GUI.color = prevColor;
             }
-            listing.Gap(8f);
         }
     }
 }
