@@ -137,7 +137,9 @@ workflows verbatim. This mod's specifics on top:
 - No compat-root routing today (see the surface section above).
 - The public roster (and credits) is CONTRIBUTING.md's localization table —
   update it in the same commit as any language addition or native review.
-- Community translations are owned by their contributors: Russian is
-  community-maintained (PR #6) — update stale/missing keys when asked, but
-  do not rewrite a contributor's phrasing wholesale without the user's
-  explicit direction.
+- Russian arrived as a one-time community contribution (PR #6) and is
+  maintained here like every other language since: keep it current in every
+  pass and use your own judgement on phrasing, grounded in vanilla as usual.
+  The contributor accepted several of our corrections at the time, and no
+  further contributions are expected. The roster credit in CONTRIBUTING.md
+  stays.

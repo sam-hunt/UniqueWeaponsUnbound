@@ -8,9 +8,10 @@ Cancel-button and job-report-register findings PR #6 also produced) live in
 the `l10n/` submodule at `l10n/languages/Russian.md` — this file holds only
 what is specific to Unique Weapons Unbound.
 
-Russian is community-maintained (PR #6) — update stale/missing keys when
-asked, but do not rewrite the contributor's phrasing wholesale without the
-user's explicit direction.
+Russian arrived as a one-time community contribution (PR #6) and is
+maintained here like every other language since: use your own judgement on
+phrasing, grounded in vanilla as usual. The contributor accepted several of
+our corrections at the time, and no further contributions are expected.
 
 ## Weapon-trait word check (mandatory per repo — see SKILL.md)
 
