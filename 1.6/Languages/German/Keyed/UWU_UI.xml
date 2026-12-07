@@ -224,6 +224,12 @@
   <UWU_VanillaSuffix> (Grundspiel)</UWU_VanillaSuffix>
   <!-- EN:  (experimental) -->
   <UWU_ExperimentalSuffix> (experimentell)</UWU_ExperimentalSuffix>
+  <!-- EN:  (requires {0}) -->
+  <UWU_RequiresSuffix> (erfordert {0})</UWU_RequiresSuffix>
+  <!-- EN:  (included by archotech) -->
+  <UWU_IncludedByArchotechSuffix> (in Archotech-Stufe enthalten)</UWU_IncludedByArchotechSuffix>
+  <!-- EN: Vanilla Skills Expanded -->
+  <UWU_ModNameVse>Vanilla Skills Expanded</UWU_ModNameVse>
 
   <!-- Settings: A checkbox's default, as the last argument of its tooltip ("Default: {0}.") -->
   <!-- EN: enabled -->
@@ -342,10 +348,10 @@
   <UWU_SkillCheckKindFlatDesc>Verlangt für jede Waffe mindestens diese Stufe im Handwerk. Standard: {0}.</UWU_SkillCheckKindFlatDesc>
   <!-- EN: Adjusting this slider will select "Minimum crafting skill". -->
   <UWU_SkillCheckFlatSliderSelects>Das Verstellen dieses Reglers wählt 'Mindestfertigkeit im Handwerk' aus.</UWU_SkillCheckFlatSliderSelects>
-  <!-- EN: Weaponsmithing expertise (Vanilla Skills Expanded) -->
-  <UWU_SkillCheckKindWeaponsmith>Expertise Waffenschmieden (Vanilla Skills Expanded)</UWU_SkillCheckKindWeaponsmith>
-  <!-- EN: Require the weaponsmithing expertise from Vanilla Skills Expanded. -->
-  <UWU_SkillCheckKindWeaponsmithDesc>Verlangt die Expertise Waffenschmieden aus Vanilla Skills Expanded.</UWU_SkillCheckKindWeaponsmithDesc>
+  <!-- EN: Weaponsmithing expertise -->
+  <UWU_SkillCheckKindWeaponsmith>Expertise Waffenschmieden</UWU_SkillCheckKindWeaponsmith>
+  <!-- EN: Require the weaponsmithing expertise from {0}. -->
+  <UWU_SkillCheckKindWeaponsmithDesc>Verlangt die Expertise Waffenschmieden aus {0}.</UWU_SkillCheckKindWeaponsmithDesc>
 
   <!-- Settings: Miscellaneous -->
   <!-- EN: Allow making weapons unique -->

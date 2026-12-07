@@ -309,6 +309,12 @@
   <UWU_VanillaSuffix> (jogo base)</UWU_VanillaSuffix>
   <!-- EN: (experimental) -->
   <UWU_ExperimentalSuffix> (experimental)</UWU_ExperimentalSuffix>
+  <!-- EN: (requires {0}) -->
+  <UWU_RequiresSuffix> (requer {0})</UWU_RequiresSuffix>
+  <!-- EN: (included by archotech) -->
+  <UWU_IncludedByArchotechSuffix> (parte do nível arquotecnológico)</UWU_IncludedByArchotechSuffix>
+  <!-- EN: Vanilla Skills Expanded -->
+  <UWU_ModNameVse>Vanilla Skills Expanded</UWU_ModNameVse>
 
   <!-- Settings: A checkbox's default, as the last argument of its tooltip ("Padrão: {0}.") -->
   <!-- EN: enabled -->
@@ -435,10 +441,10 @@
   <UWU_SkillCheckKindFlatDesc>Exige pelo menos este nível de habilidade de fabricação para toda arma. Padrão: {0}.</UWU_SkillCheckKindFlatDesc>
   <!-- EN: Adjusting this slider will select "Minimum crafting skill". -->
   <UWU_SkillCheckFlatSliderSelects>Ajustar este controle deslizante selecionará "Habilidade mínima de fabricação".</UWU_SkillCheckFlatSliderSelects>
-  <!-- EN: Weaponsmithing expertise (Vanilla Skills Expanded) -->
-  <UWU_SkillCheckKindWeaponsmith>Especialização em armaria (Vanilla Skills Expanded)</UWU_SkillCheckKindWeaponsmith>
-  <!-- EN: Require the weaponsmithing expertise from Vanilla Skills Expanded. -->
-  <UWU_SkillCheckKindWeaponsmithDesc>Exige a especialização em armaria do Vanilla Skills Expanded.</UWU_SkillCheckKindWeaponsmithDesc>
+  <!-- EN: Weaponsmithing expertise -->
+  <UWU_SkillCheckKindWeaponsmith>Especialização em armaria</UWU_SkillCheckKindWeaponsmith>
+  <!-- EN: Require the weaponsmithing expertise from {0}. -->
+  <UWU_SkillCheckKindWeaponsmithDesc>Exige a especialização em armaria do {0}.</UWU_SkillCheckKindWeaponsmithDesc>
 
   <!-- Settings: Miscellaneous -->
   <!-- EN: Allow making weapons unique -->

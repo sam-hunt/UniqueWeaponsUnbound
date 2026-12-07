@@ -1,3 +1,4 @@
+using System;
 using RimWorld;
 using UnityEngine;
 using UniqueWeaponsUnbound.HaulPlanning;
@@ -27,6 +28,16 @@ namespace UniqueWeaponsUnbound
         // "Default: {0}." and the sliders' "(default)" suffix cannot drift
         // from the field initializers in UWU_Settings.
         private static readonly UWU_Settings Defaults = new UWU_Settings();
+
+        // The colours the optional DLC's and mod's names take wherever this
+        // window prints them, the maintainer's pick per name (the family
+        // settings rules: RimworldModTemplate,
+        // Source/<version>/Settings/CLAUDE.md, "Mod and DLC colours").
+        // Ideology's is a readable red-orange, since its ExpansionDef badge
+        // fill (179, 125, 125) is too muted for text; Vanilla Skills Expanded
+        // takes the yellow of its preview art.
+        private static readonly Color IdeologyColor = ColorLibrary.Salmon;
+        private static readonly Color VseColor = ColorLibrary.Yellow;
 
         public UWU_Mod(ModContentPack content) : base(content)
         {
@@ -211,20 +222,15 @@ namespace UniqueWeaponsUnbound
 
             if (Settings.allowArchotechCustomization)
             {
-                // Visually forced on — Archotech implies Ultratech at runtime
-                // (see CustomizationRules.GetRequiredResearch). Stored setting is
-                // left untouched so toggling Archotech off restores prior intent.
-                Color prevColor = GUI.color;
-                Color prevContent = GUI.contentColor;
-                GUI.color = new Color(0.4f, 0.4f, 0.4f);
-                GUI.contentColor = new Color(0.5f, 0.5f, 0.5f);
-                bool forcedOn = true;
-                listing.CheckboxLabeled(
-                    "UWU_AllowUltratech".Translate(),
-                    ref forcedOn,
-                    "UWU_AllowUltratechImpliedDesc".Translate());
-                GUI.contentColor = prevContent;
-                GUI.color = prevColor;
+                // Held on: Archotech implies Ultratech at runtime (see
+                // CustomizationRules.GetRequiredResearch). The stored setting
+                // is left untouched so toggling Archotech off restores prior
+                // intent.
+                CheckboxRow(listing,
+                    "UWU_AllowUltratech".Translate() + "UWU_IncludedByArchotechSuffix".Translate(),
+                    "UWU_AllowUltratechImpliedDesc".Translate(),
+                    ref Settings.allowUltratechCustomization,
+                    forced: true);
             }
             else
             {
@@ -288,16 +294,22 @@ namespace UniqueWeaponsUnbound
 
             listing.Gap();
 
-            if (ModsConfig.IdeologyActive)
-            {
-                listing.CheckboxLabeled(
-                    "UWU_EnableIdeoColors".Translate(),
-                    ref Settings.enableIdeologyColors,
-                    "UWU_EnableIdeoColorsDesc".Translate(
-                        StateWord(Defaults.enableIdeologyColors)).Resolve());
+            // Locked off without Ideology, whose palettes these are. The label
+            // names the palette as the color picker heads it ("Ideology
+            // colors"), so the DLC itself is named, in its colour, only by the
+            // requirement suffix and only while it is missing.
+            bool ideologyActive = ModsConfig.IdeologyActive;
+            TaggedString ideoColorsLabel = "UWU_EnableIdeoColors".Translate();
+            if (!ideologyActive)
+                ideoColorsLabel += "UWU_RequiresSuffix".Translate(IdeologyName().Colorize(IdeologyColor));
+            CheckboxRow(listing,
+                ideoColorsLabel.Resolve(),
+                "UWU_EnableIdeoColorsDesc".Translate(
+                    StateWord(Defaults.enableIdeologyColors)).Resolve(),
+                ref Settings.enableIdeologyColors,
+                forced: ideologyActive ? (bool?)null : false);
 
-                listing.Gap();
-            }
+            listing.Gap();
 
             listing.CheckboxLabeled(
                 "UWU_EnableStructureColors".Translate(),
@@ -349,14 +361,14 @@ namespace UniqueWeaponsUnbound
         //
         // Within the section the second group and the slider render inert
         // while the subject is "no one"; the slider is also inert unless the
-        // flat kind is in force. The weaponsmithing row is hidden without
-        // Vanilla Skills Expanded, and when it is nonetheless the stored
-        // selection the flat row simply renders as active at the fallback
-        // level — mirroring what SkillCheckRules.EffectiveKind enforces —
-        // without touching the stored value or explaining itself, so
-        // installing VSE later restores the player's intent (same
-        // non-mutating treatment as the Archotech-implies-Ultratech checkbox
-        // above).
+        // flat kind is in force. The weaponsmithing row is locked without
+        // Vanilla Skills Expanded (shown unselected, with the requirement in
+        // its label), and when it is nonetheless the stored selection the
+        // flat row simply renders as active at the fallback level — mirroring
+        // what SkillCheckRules.EffectiveKind enforces — without touching the
+        // stored value, so installing VSE later restores the player's intent
+        // (same non-mutating treatment as the Archotech-implies-Ultratech
+        // checkbox above).
         private const float SkillCheckLabelIndent = 16f;
         private const float SkillCheckOptionIndent = 32f;
 
@@ -433,14 +445,24 @@ namespace UniqueWeaponsUnbound
                 Settings.skillCheckKind = SkillCheckKind.TechTier;
             }
 
-            // Hidden without VSE; a stored weaponsmithing selection then shows
-            // as the flat row active at the fallback level (see the summary
-            // comment above) and is kept for when VSE returns.
-            if (vseAvailable && DrawRadioOption(listing,
-                "UWU_SkillCheckKindWeaponsmith".Translate(),
-                enabled ? "UWU_SkillCheckKindWeaponsmithDesc".Translate() : inertTip,
+            // Locked without VSE, never hidden, so the player can see what
+            // the integration offers. A stored weaponsmithing selection then
+            // shows as the flat row active at the fallback level (see the
+            // summary comment above), which leaves this row unselected, and is
+            // kept for when VSE returns. The requirement is named only while
+            // VSE is missing; the tooltip credits the mod either way. With VSE
+            // active but its API unresolved (logged at startup) the row is
+            // locked with no suffix, since the requirement it would name is
+            // met.
+            string vseName = VanillaSkillsExpandedIntegration.ModName.Colorize(VseColor);
+            TaggedString weaponsmithLabel = "UWU_SkillCheckKindWeaponsmith".Translate();
+            if (!ModDetection.IsActive(VanillaSkillsExpandedIntegration.PackageId))
+                weaponsmithLabel += "UWU_RequiresSuffix".Translate(vseName);
+            if (DrawRadioOption(listing,
+                weaponsmithLabel.Resolve(),
+                enabled ? "UWU_SkillCheckKindWeaponsmithDesc".Translate(vseName).Resolve() : inertTip,
                 active: effective == SkillCheckKind.WeaponsmithExpertise,
-                enabled: enabled, tabIn: optionTab))
+                enabled: enabled && vseAvailable, tabIn: optionTab))
             {
                 Settings.skillCheckKind = SkillCheckKind.WeaponsmithExpertise;
             }
@@ -520,6 +542,56 @@ namespace UniqueWeaponsUnbound
         private static string StateWord(bool enabled) => enabled
             ? "UWU_Enabled".Translate().Colorize(Color.green)
             : "UWU_Disabled".Translate().Colorize(ColorLibrary.RedReadable);
+
+        // Ideology's name as the game localizes it, from its ExpansionDef, which
+        // Core ships whether or not the DLC is owned (so the fallback is never
+        // reached). The lookup is our own, case-insensitive one:
+        // ModLister.GetExpansionWithIdentifier compares linkedMod
+        // ("Ludeon.RimWorld.Ideology") exactly, so the lowercase
+        // ModContentPack.IdeologyModPackageId never matches it
+        // (decompile-verified on 1.6 and 1.7).
+        private static string IdeologyName()
+        {
+            foreach (ExpansionDef expansion in ModLister.AllExpansions)
+            {
+                if (string.Equals(expansion.linkedMod, ModContentPack.IdeologyModPackageId,
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    return expansion.label;
+                }
+            }
+            return "Ideology";
+        }
+
+        // A checkbox row that can be locked (the family settings rules'
+        // model). forced: null for a live row; false for one a missing mod or
+        // DLC locks off; true for one another setting holds on. A locked row
+        // shows the forced value, never the stored one, so a greyed box cannot
+        // read as an integration that is running; it ignores clicks and never
+        // writes the stored field, so the player's choice returns once the row
+        // unlocks. The whole row is greyed, because
+        // Widgets.CheckboxLabeled(disabled: true) greys only the box. Laid out
+        // as Listing_Standard.CheckboxLabeled lays out the live rows around
+        // it.
+        private static void CheckboxRow(
+            Listing_Standard listing, string label, string tooltip, ref bool value,
+            bool? forced = null)
+        {
+            if (!(forced is bool shown))
+            {
+                listing.CheckboxLabeled(label, ref value, tooltip);
+                return;
+            }
+
+            Rect rect = listing.GetRect(Text.CalcHeight(label, listing.ColumnWidth));
+            Widgets.DrawHighlightIfMouseover(rect);
+            TooltipHandler.TipRegion(rect, tooltip);
+            Color prevColor = GUI.color;
+            GUI.color = Widgets.InactiveColor;
+            Widgets.CheckboxLabeled(rect, label, ref shown, disabled: true);
+            GUI.color = prevColor;
+            listing.Gap(listing.verticalSpacing);
+        }
 
         // The per-tier minimums for the radio tooltips ("neolithic 4, medieval
         // 5, ..."), read from the rule table so the text can't drift from the

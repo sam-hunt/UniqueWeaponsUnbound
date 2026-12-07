@@ -224,6 +224,12 @@
   <UWU_VanillaSuffix>（原版）</UWU_VanillaSuffix>
   <!-- EN:  (experimental) -->
   <UWU_ExperimentalSuffix>（实验性）</UWU_ExperimentalSuffix>
+  <!-- EN:  (requires {0}) -->
+  <UWU_RequiresSuffix>（需要{0}）</UWU_RequiresSuffix>
+  <!-- EN:  (included by archotech) -->
+  <UWU_IncludedByArchotechSuffix>（超凡科技级别已包含）</UWU_IncludedByArchotechSuffix>
+  <!-- EN: Vanilla Skills Expanded -->
+  <UWU_ModNameVse>Vanilla Skills Expanded</UWU_ModNameVse>
   <!-- EN: enabled -->
   <UWU_Enabled>启用</UWU_Enabled>
   <!-- EN: disabled -->
@@ -336,10 +342,10 @@
   <UWU_SkillCheckKindFlatDesc>每把武器都要求至少达到此手工技能等级。默认：{0}。</UWU_SkillCheckKindFlatDesc>
   <!-- EN: Adjusting this slider will select "Minimum crafting skill". -->
   <UWU_SkillCheckFlatSliderSelects>拖动此滑块将选中“最低手工技能”。</UWU_SkillCheckFlatSliderSelects>
-  <!-- EN: Weaponsmithing expertise (Vanilla Skills Expanded) -->
-  <UWU_SkillCheckKindWeaponsmith>武器锻造专精（Vanilla Skills Expanded）</UWU_SkillCheckKindWeaponsmith>
-  <!-- EN: Require the weaponsmithing expertise from Vanilla Skills Expanded. -->
-  <UWU_SkillCheckKindWeaponsmithDesc>要求具备 Vanilla Skills Expanded 中的武器锻造专精。</UWU_SkillCheckKindWeaponsmithDesc>
+  <!-- EN: Weaponsmithing expertise -->
+  <UWU_SkillCheckKindWeaponsmith>武器锻造专精</UWU_SkillCheckKindWeaponsmith>
+  <!-- EN: Require the weaponsmithing expertise from {0}. -->
+  <UWU_SkillCheckKindWeaponsmithDesc>要求具备 {0} 中的武器锻造专精。</UWU_SkillCheckKindWeaponsmithDesc>
 
   <!-- Settings: Miscellaneous -->
   <!-- EN: Allow making weapons unique -->

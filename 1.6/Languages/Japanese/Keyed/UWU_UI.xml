@@ -218,6 +218,12 @@
   <UWU_VanillaSuffix> (バニラ)</UWU_VanillaSuffix>
   <!-- EN:  (experimental) -->
   <UWU_ExperimentalSuffix> (実験的)</UWU_ExperimentalSuffix>
+  <!-- EN:  (requires {0}) -->
+  <UWU_RequiresSuffix> ({0}が必要)</UWU_RequiresSuffix>
+  <!-- EN:  (included by archotech) -->
+  <UWU_IncludedByArchotechSuffix> (アルコテック級に含まれる)</UWU_IncludedByArchotechSuffix>
+  <!-- EN: Vanilla Skills Expanded -->
+  <UWU_ModNameVse>Vanilla Skills Expanded</UWU_ModNameVse>
   <!-- EN: enabled -->
   <UWU_Enabled>有効</UWU_Enabled>
   <!-- EN: disabled -->
@@ -326,10 +332,10 @@
   <UWU_SkillCheckKindFlatDesc>すべての武器に,このレベル以上の工芸スキルが必要になります.デフォルト: {0}.</UWU_SkillCheckKindFlatDesc>
   <!-- EN: Adjusting this slider will select "Minimum crafting skill". -->
   <UWU_SkillCheckFlatSliderSelects>このスライダーを動かすと,「最低工芸スキル」が選択されます.</UWU_SkillCheckFlatSliderSelects>
-  <!-- EN: Weaponsmithing expertise (Vanilla Skills Expanded) -->
-  <UWU_SkillCheckKindWeaponsmith>武器鍛冶の専門知識 (Vanilla Skills Expanded)</UWU_SkillCheckKindWeaponsmith>
-  <!-- EN: Require the weaponsmithing expertise from Vanilla Skills Expanded. -->
-  <UWU_SkillCheckKindWeaponsmithDesc>Vanilla Skills Expandedの武器鍛冶の専門知識を必要とします.</UWU_SkillCheckKindWeaponsmithDesc>
+  <!-- EN: Weaponsmithing expertise -->
+  <UWU_SkillCheckKindWeaponsmith>武器鍛冶の専門知識</UWU_SkillCheckKindWeaponsmith>
+  <!-- EN: Require the weaponsmithing expertise from {0}. -->
+  <UWU_SkillCheckKindWeaponsmithDesc>{0}の武器鍛冶の専門知識を必要とします.</UWU_SkillCheckKindWeaponsmithDesc>
 
   <!-- Settings: Miscellaneous -->
   <!-- EN: Allow making weapons unique -->

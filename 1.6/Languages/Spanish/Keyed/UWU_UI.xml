@@ -243,6 +243,12 @@
   <UWU_VanillaSuffix> (juego base)</UWU_VanillaSuffix>
   <!-- EN: (experimental) -->
   <UWU_ExperimentalSuffix> (experimental)</UWU_ExperimentalSuffix>
+  <!-- EN: (requires {0}) -->
+  <UWU_RequiresSuffix> (requiere {0})</UWU_RequiresSuffix>
+  <!-- EN: (included by archotech) -->
+  <UWU_IncludedByArchotechSuffix> (incluido en el nivel arqueotecnológico)</UWU_IncludedByArchotechSuffix>
+  <!-- EN: Vanilla Skills Expanded -->
+  <UWU_ModNameVse>Vanilla Skills Expanded</UWU_ModNameVse>
 
   <!-- Settings: A checkbox's default, as the last argument of its tooltip ("Por defecto: {0}.") -->
   <!-- EN: enabled -->
@@ -364,10 +370,10 @@
   <UWU_SkillCheckKindFlatDesc>Exige como mínimo este nivel de habilidad de fabricación para todas las armas. Por defecto: {0}.</UWU_SkillCheckKindFlatDesc>
   <!-- EN: Adjusting this slider will select "Minimum crafting skill". -->
   <UWU_SkillCheckFlatSliderSelects>Al ajustar esta barra se selecciona "Habilidad mínima de fabricación".</UWU_SkillCheckFlatSliderSelects>
-  <!-- EN: Weaponsmithing expertise (Vanilla Skills Expanded) -->
-  <UWU_SkillCheckKindWeaponsmith>Pericia en armería (Vanilla Skills Expanded)</UWU_SkillCheckKindWeaponsmith>
-  <!-- EN: Require the weaponsmithing expertise from Vanilla Skills Expanded. -->
-  <UWU_SkillCheckKindWeaponsmithDesc>Exige la pericia en armería de Vanilla Skills Expanded.</UWU_SkillCheckKindWeaponsmithDesc>
+  <!-- EN: Weaponsmithing expertise -->
+  <UWU_SkillCheckKindWeaponsmith>Pericia en armería</UWU_SkillCheckKindWeaponsmith>
+  <!-- EN: Require the weaponsmithing expertise from {0}. -->
+  <UWU_SkillCheckKindWeaponsmithDesc>Exige la pericia en armería de {0}.</UWU_SkillCheckKindWeaponsmithDesc>
 
   <!-- Settings: Miscellaneous -->
   <!-- EN: Allow making weapons unique -->

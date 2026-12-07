@@ -128,6 +128,12 @@
   <UWU_RecommendedSuffix> (recommended)</UWU_RecommendedSuffix>
   <UWU_VanillaSuffix> (vanilla)</UWU_VanillaSuffix>
   <UWU_ExperimentalSuffix> (experimental)</UWU_ExperimentalSuffix>
+  <!-- {0} = the name of the DLC or mod a setting needs, e.g. Ideology. Shown only while it is missing -->
+  <UWU_RequiresSuffix> (requires {0})</UWU_RequiresSuffix>
+  <!-- On "Allow customizing ultratech weapons" while "Allow customizing archotech weapons" holds it on -->
+  <UWU_IncludedByArchotechSuffix> (included by archotech)</UWU_IncludedByArchotechSuffix>
+  <!-- A mod's name, used only when the mod is not installed. Do not translate -->
+  <UWU_ModNameVse>Vanilla Skills Expanded</UWU_ModNameVse>
 
   <!-- Settings: A checkbox's default, as the last argument of its tooltip ("Default: {0}.") -->
   <UWU_Enabled>enabled</UWU_Enabled>
@@ -194,8 +200,9 @@
   <UWU_SkillCheckKindFlat>Minimum crafting skill: {0}</UWU_SkillCheckKindFlat>
   <UWU_SkillCheckKindFlatDesc>Require at least this crafting skill level for every weapon. Default: {0}.</UWU_SkillCheckKindFlatDesc>
   <UWU_SkillCheckFlatSliderSelects>Adjusting this slider will select "Minimum crafting skill".</UWU_SkillCheckFlatSliderSelects>
-  <UWU_SkillCheckKindWeaponsmith>Weaponsmithing expertise (Vanilla Skills Expanded)</UWU_SkillCheckKindWeaponsmith>
-  <UWU_SkillCheckKindWeaponsmithDesc>Require the weaponsmithing expertise from Vanilla Skills Expanded.</UWU_SkillCheckKindWeaponsmithDesc>
+  <UWU_SkillCheckKindWeaponsmith>Weaponsmithing expertise</UWU_SkillCheckKindWeaponsmith>
+  <!-- {0} = Vanilla Skills Expanded (the mod's name) -->
+  <UWU_SkillCheckKindWeaponsmithDesc>Require the weaponsmithing expertise from {0}.</UWU_SkillCheckKindWeaponsmithDesc>
 
   <!-- Settings: Miscellaneous -->
   <UWU_AllowDefConversion>Allow making weapons unique</UWU_AllowDefConversion>
