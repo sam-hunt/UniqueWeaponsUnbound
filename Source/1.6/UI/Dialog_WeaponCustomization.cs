@@ -92,8 +92,9 @@ namespace UniqueWeaponsUnbound
         // The last color the selection held that a regular palette offers
         // (the weapon's own color at open, or a palette swatch the player
         // clicked). It is what the selection returns to when a trait-only
-        // color loses its trait; null until one is known, in which case a
-        // random weapon color is rolled then and kept here.
+        // color loses its trait. Null until one is known: a weapon whose own
+        // color was trait-only then gets a random weapon color rolled and
+        // kept here, and a unique weapon that had no color returns to none.
         private ColorDef lastPaletteColor;
 
         // Scratch list for the color tab's trait section, refilled each draw.
@@ -324,8 +325,16 @@ namespace UniqueWeaponsUnbound
             }
             availableStructureColors.SortByColor(c => c.color);
 
+            // A weapon that is not unique yet has no color to keep, so the
+            // one it would get as a unique is rolled here, once, and the
+            // preview holds still while traits are staged. A unique weapon
+            // keeps exactly what it has, including no color at all: vanilla
+            // never generates that, but a job interrupted between a removal
+            // that cleared a trait's color and its finalize leaves it. Rolling
+            // for that weapon too would have the untouched dialog preview,
+            // and offer to confirm, a recolor nobody asked for.
             desiredColor = originalColor;
-            if (desiredColor == null && availableWeaponColors.Count > 0)
+            if (uniqueComp == null && availableWeaponColors.Count > 0)
                 desiredColor = availableWeaponColors.RandomElement();
             initialDesiredColor = desiredColor;
             lastPaletteColor = IsOfferedByPalette(desiredColor) ? desiredColor : null;
@@ -426,6 +435,16 @@ namespace UniqueWeaponsUnbound
                     if (desiredTraits[i] != originalTraits[i])
                         return true;
                 }
+                // Name, texture and color live on the unique comp, so they
+                // count only when the result is unique, the same gate
+                // BuildCustomizationSpec puts on its cosmetics. A weapon left
+                // in base state still carries the color rolled at open, and
+                // the name and texture of any trait staged and un-staged
+                // again; none of it reaches the weapon, so none of it is a
+                // change. Counting it enabled Confirm on an untouched base
+                // weapon, which started a job with nothing to do.
+                if (ResultingDef != uniqueDef)
+                    return false;
                 if (desiredName != originalName)
                     return true;
                 if (desiredTextureIndex != originalTextureIndex)
@@ -474,16 +493,19 @@ namespace UniqueWeaponsUnbound
             // A trait-only color leaves with its trait, in both modes: when
             // the selection was the un-staged trait's color (inherited from
             // the weapon, or selected above) and nothing else entitles the
-            // weapon to it, return to the last palette color, or roll one if
-            // the weapon never had one. Checked at the removal itself, so a
-            // color the weapon already had on some other ground is never
-            // touched.
+            // weapon to it, return to the last palette color. With none
+            // known, a weapon that came in with a color (a trait-only one)
+            // has one rolled, and a weapon that came in with none goes back
+            // to none, so staging a color trait and un-staging it again is
+            // not a change. Checked at the removal itself, so a color the
+            // weapon already had on some other ground is never touched.
             if (removed != null && TraitColorRules.RemovalStrandsSelection(
                     removed, desiredTraits, desiredColor, IsOfferedByPalette(desiredColor)))
             {
-                if (lastPaletteColor == null && availableWeaponColors.Count > 0)
+                if (lastPaletteColor == null && originalColor != null
+                    && availableWeaponColors.Count > 0)
                     lastPaletteColor = availableWeaponColors.RandomElement();
-                if (lastPaletteColor != null)
+                if (lastPaletteColor != null || originalColor == null)
                     desiredColor = lastPaletteColor;
             }
 
