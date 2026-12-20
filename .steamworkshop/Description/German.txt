@@ -7,7 +7,7 @@ Einzigartige Waffen haben selten die Merkmale, die du dir wünschst. Mit dieser 
 [h2]Merkmalsanpassung[/h2]
 [list]
 [*]Füge Waffenmerkmale an Schmieden, Werkbänken und Fabrikationstischen usw. hinzu oder entferne sie
-[*]Verwandle nicht einzigartige Waffen in einzigartige Varianten, indem du ihr erstes Merkmal hinzufügst
+[*]Verwandle gewöhnliche Waffen in einzigartige Varianten, indem du ihr erstes Merkmal hinzufügst
 [*]Entferne alle Merkmale, um eine einzigartige Waffe in ihre Basisform zurückzuversetzen
 [*]Standardmäßig gelten die Regeln des Grundspiels: höchstens drei Merkmale, Konfliktregeln und Kategoriebeschränkungen
 [/list]
@@ -32,8 +32,8 @@ Merkmalsänderungen sind nicht kostenlos. Das Kostensystem nutzt den eigenen Her
 [h2]Drei Wege zur Anpassung[/h2]
 [list]
 [*][b]Waffen-Befehlsschaltfläche:[/b] Selektiere eine Waffe am Boden, klicke auf die Schaltfläche 'Anpassen' und wähle einen Kolonisten aus
-[*][b]Arbeitsstationsmenü:[/b] Selektiere einen Kolonisten und rechtsklicke eine Arbeitsstation, um die ausgerüsteten oder mitgeführten Waffen dieses Kolonisten anzupassen
-[*][b]Menü für Waffen am Boden:[/b] Rechtsklicke eine Waffe am Boden, um einen Kolonisten zur nächstgelegenen geeigneten Arbeitsstation zu schicken
+[*][b]Arbeitsstationsmenü:[/b] Selektiere einen Kolonisten und rechtsklicke auf eine Arbeitsstation, um die ausgerüsteten oder mitgeführten Waffen dieses Kolonisten anzupassen
+[*][b]Menü für Waffen am Boden:[/b] Rechtsklicke auf eine Waffe am Boden, um einen Kolonisten zur nächstgelegenen geeigneten Arbeitsstation zu schicken
 [/list]
 
 [h2]Forschungsfortschritt[/h2]
@@ -58,7 +58,7 @@ Die Anpassung ist an drei Forschungsstufen gebunden, die den Fortschritt der Waf
 [*]Kann bestehenden Speicherständen sicher hinzugefügt werden
 [*]Kann sicher aus Speicherständen entfernt werden (nur unbedenkliche rote Fehlermeldungen)
 [*]Automatisch kompatibel mit Mods, die neue einzigartige Waffen, Waffenmerkmale oder Herstellungsaufträge hinzufügen. Keine hartcodierten Def-Referenzen
-[*]Arbeitsstationen aus Mods, die Grundspiel-Waffenaufträge erben, werden automatisch erkannt
+[*]Arbeitsstationen aus Mods werden automatisch erkannt, wenn sie die Waffenaufträge des Grundspiels erben
 [*]Funktioniert mit [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2890901044]CE[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=1279012058]PUAH[/url], Ideology, [url=https://steamcommunity.com/sharedfiles/filedetails/?id=927155256]Simple sidearms[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3550576656]Make it Unique[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3622294464]Alpha Armoury[/url]
 [*]Modder können die Kostenberechnung mit reinen XML-Regeln oder eigenen C#-Workern erweitern (siehe [url=https://github.com/sam-hunt/UniqueWeaponsUnbound/blob/main/MODDERS.md]Leitfaden für Modder[/url]). Die XML-API ist derzeit noch recht simpel, wird aber bald deutlich ausgebaut.
 [/list]
@@ -75,15 +75,15 @@ A: Nur Waffen, die das Grundspiel-System für einzigartige Waffen unterstützen,
 A: Wenn die Mod einzigartige Waffen über das Grundspiel-System CompUniqueWeapon hinzufügt, werden sie automatisch unterstützt. Die Kosten werden aus dem Herstellungsauftrag der Waffe berechnet.
 
 [b]F: Ist das unausgewogen?[/b]
-A: Das liegt bei dir. Die Standardeinstellungen erfordern Forschung, passende Arbeitsstationen und spürbare Materialkosten. Willst du es schwerer, drehe den Kostenmultiplikator hoch. Willst du es leichter, drehe ihn runter oder überspringe die Forschung. Deine Kolonie, deine Regeln.
+A: Das liegt bei dir. Die Standardeinstellungen erfordern Forschung, passende Arbeitsstationen und spürbare Materialkosten. Willst du es schwerer, drehe den Merkmalskosten-Multiplikator hoch. Willst du es leichter, drehe ihn runter oder überspringe die Forschung. Deine Kolonie, deine Regeln.
 
 [b]F: Kann ich einen Anpassungsauftrag gefahrlos unterbrechen?[/b]
 A: Ja. Jede Merkmalsänderung ist ein eigener Herstellungsauftrag. Beim Unterbrechen gehen keine Ressourcen verloren. Unfertige Arbeit wird einfach abgebrochen.
 
 [b]F: Combat Extended?[/b]
-A: Ja? Ich weiß nicht viel über CE, aber in Tests sind keine Fehler aufgetreten. Merkmalskosten passen sich automatisch an die von CE angepassten Herstellungskosten an.
+A: Ja? Ich weiß nicht viel über CE, aber in Tests sind keine Fehler aufgetreten. Merkmalskosten passen sich automatisch an die von CE geänderten Herstellungskosten an.
 
 
 [h2]Links[/h2]
 [url=https://github.com/sam-hunt/UniqueWeaponsUnbound]GitHub[/url]: Quellcode, Fehlerberichte und Funktionswünsche
-Heldengrafik von [url=https://steamcommunity.com/profiles/76561198094174176/myworkshopfiles/?appid=294100]IcingWithCheeseCake[/url]
+Titelbild von [url=https://steamcommunity.com/profiles/76561198094174176/myworkshopfiles/?appid=294100]IcingWithCheeseCake[/url]
