@@ -22,7 +22,6 @@ welcome too.
 | Simplified Chinese   | Machine-assisted | Opus 5                                  |
 | Russian              | Native           | [An-on-im](https://github.com/An-on-im) |
 | Korean               | Machine-assisted | Opus 5                                  |
-| German               | Machine-assisted | Opus 5                                  |
 | Spanish              | Machine-assisted | Opus 5                                  |
 | French               | Machine-assisted | Opus 5                                  |
 | Brazilian Portuguese | Machine-assisted | Opus 5                                  |

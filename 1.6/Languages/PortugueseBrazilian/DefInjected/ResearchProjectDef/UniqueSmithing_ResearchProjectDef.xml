@@ -24,8 +24,8 @@
        article baked in and a real gerund (vanilla Smithing = "subject->metalurgia",
        "subject_gerund->forjando"). Symbol census across Core's ResearchProjectDef
        folder is subject 186 / subject_story 460 / subject_gerund 202 and nothing
-       else, so there is no paradigm to supply here - compare de (13-symbol case
-       paradigm), es (adds subject_def) and fr (bakes in the definite article).
+       else, so there is no paradigm to supply here - compare
+       es (adds subject_def) and fr (bakes in the definite article).
        Safe as well as faithful: the consumer, Core's
        DefInjected/RulePackDef/RulePacks_Book_Descriptions.xml, is unimplemented in
        pt-BR - all three of its entries are the literal string "TODO" - so there are

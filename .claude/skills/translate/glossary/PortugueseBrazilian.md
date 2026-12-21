@@ -38,7 +38,7 @@ this glossary.**
 | ultratech / archotech (**attributive, in prose**) | ultratecnológico / arquotecnológico | ultratech | **Comment-stripped, bare `ultratech` is 0 hits** — every apparent occurrence is inside an `<!-- EN: -->` comment. Real translations write *ultratecnológico* (10) or the clipped *ultratec* (11, e.g. `Gun_BeamRepeater.description` = "Uma arma ultratec"); *arquotecnológic-* is 112. A raw grep here is actively misleading |
 | "{0} quality or better" | `requer qualidade {0} ou melhor` | | reshaped from Core `NormalQualityOrBetter` = qualidade normal ou melhor (pre-inflected, untemplatable, and note vanilla gives it no terminal period) |
 | plasteel | **plastiaço** | plastaço, plasteel | Core `Plasteel` — counterintuitive, always check (*plastaço* is 0 hits) |
-| chemfuel | **combustível químico** | biocombustível, quimicombustível | Core `Chemfuel` — pt-BR is **literal** here, where es coined *biocombustible*, de *Sprit* and fr left it English. Never extrapolate this row between languages |
+| chemfuel | **combustível químico** | biocombustível, quimicombustível | Core `Chemfuel` — pt-BR is **literal** here, where es coined *biocombustible* and fr left it English. Never extrapolate this row between languages |
 | herbal medicine | **medicina natural** | ervas medicinais, medicina herbal | Core `MedicineHerbal`. *ervas medicinais* does occur (4 hits) but is not the label |
 | wood / gold / uranium / jade | madeira / ouro / urânio / jade | | Core labels (`WoodLog` = madeira) |
 | components / advanced components | componente / componente avançado | peças | `ComponentIndustrial`, `ComponentSpacer` (both singular labels) |
@@ -51,12 +51,12 @@ this glossary.**
 | cut / stab (**DamageDef** label) | corte / **facada** | punhalada | Core DamageDefs. The HediffDef labels happen to **agree** here (`Cut` = corte, `Stab` = facada; `labelNoun`s are *um corte* / *uma facada*), but `ToolCapacityDef Stab` = **punhalada** — so the three-way split lands on a different axis than in ko/fr. Point each def at the right one |
 | stun / flare | atordoar (state: Atordoado) / sinalizador | | Core `StunLower`; Anomaly `DisruptorFlare` = sinalizador |
 | relic | relíquia (relic of X = relíquia de X; reliquary = relicário) | | Ideology `RelicTip`, `ExtractRelic` |
-| ideoligion | **ideologia** | ideoligião | Ideology `IdeoligionOf` = Ideologia de, `ReformIdeoligion` = Reformar ideologia. **pt-BR uses the plain word, no portmanteau** — with de/ja/zh/ko, against ru/es/fr. The split still doesn't follow language families |
+| ideoligion | **ideologia** | ideoligião | Ideology `IdeoligionOf` = Ideologia de, `ReformIdeoligion` = Reformar ideologia. **pt-BR uses the plain word, no portmanteau** — with ja/zh/ko, against ru/es/fr. The split still doesn't follow language families |
 | **disarm** | phrase with **desarmar** (É preciso desarmar um hostil) | | `DisarmedTime` = Desarmado, and *desarmado* is well attested for the weapon sense (Biotech `ArmedChildren`, `Melee.description`). **No collision**, unlike es where *desarmar* means deconstruct: pt-BR has `Deconstruct` = Descontrução (vanilla's own typo for Desconstrução) and `Uninstall` = Desinstalação |
 | haul / carrying capacity | transportar / capacidade de transporte | carregar | Core `Haul.label`, `CarryingCapacity.label` |
 | forbidden / cannot reach / reserved by | proibido / não pode alcançar / reservado por | | Core `ForbiddenLower`, `CannotReach`, `IsReservedBy` = {0} está reservado por {1}. |
 | hostile / enemy / colonist / pawn (in prose) | Hostil / inimigo / colono | peão, personagem | Core `Hostile`, `Enemy`, `Colonist`; in prose *colono(s)* is 447 hits vs *personagem* 30 |
-| Structure (architect category) | **estrutura** | estruturas | `Structure.label` is **singular** — as in fr, and unlike de and es which both pluralize it |
+| Structure (architect category) | **estrutura** | estruturas | `Structure.label` is **singular** — as in fr, and unlike es, which pluralizes it |
 | ingredients / quality / effects / prerequisites / progress | Ingredientes / Qualidade / Efeitos / Pré-Requisitos / Progresso | | Core Keyed |
 | Randomize | Aleatorizar | | Core `Randomize` |
 | (none) / Free | (Nada) / Grátis | Nada, Sem custo | Core `NoneBrackets`, `CommandCallRoyalAidFreeOption` |
@@ -91,7 +91,7 @@ there is no `priority=-1` fallback anywhere. This is the es situation, not the f
 `subject_story` is a subject-less **third-person preterite** clause (`se assentou em um
 vilarejo medieval e dominou a fabricação simples com metais`, `silenciosamente construiu
 um arsenal de armas artesanais`), which matches the English shape — as es does, and
-unlike de (verb-final) or ko (polite `했습니다`).
+unlike ko (polite `했습니다`).
 
 Note also `Odyssey/.../NamerUniqueWeapon` **hardcodes gendered articles** into its name
 patterns (`O [weapon_type] da [badass_concept]`, `A [badass_concept] de [...]`) and its
@@ -107,11 +107,11 @@ fabricação de armas únicas** (vanilla lowercase stem + "de armas únicas", wi
 modes **Sequencial / Varredura / Minucioso**; haul plan **plano de transporte** and
 section header **Transporte de ingredientes**; net refund/cost **Reembolso líquido /
 Custo líquido** (vanilla pt-BR has **no** word for refund at all — *reembolso* and
-*restituição* are both 0 hits, matching de/es/fr/ko/zh); texture tab **Textura**;
+*restituição* are both 0 hits, matching es/fr/ko/zh); texture tab **Textura**;
 vanilla-behavior suffix **(jogo base)** and the matching prose "no jogo base" (*jogo
 base* is 0 hits in vanilla and *vanilla* only appears in `Core.label`, so neither is
 established); progression header **Progressão**; gizmo button **botão de comando** (0
 vanilla hits); research tree **árvore de pesquisa** (0 vanilla hits — `ResearchScreen` =
 Tela de pesquisa offers no tree); flare launcher **lançador de sinalizadores**;
 **Flarestriker** and **Akimbo** kept in Latin script (neither is a vanilla trait);
-weapon def **def da arma** (kept Latin, as ja, zh, ko, de, es and fr do).
+weapon def **def da arma** (kept Latin, as ja, zh, ko, es and fr do).

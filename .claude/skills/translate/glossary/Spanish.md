@@ -14,7 +14,7 @@ Unique Weapons Unbound.
 
 | English | Use | Never | Why |
 |---|---|---|---|
-| trait (weapon) | rasgo / rasgos (standalone: Rasgos del arma) | característica | Odyssey `WeaponTraits` = Rasgos, `Stat_ThingUniqueWeaponTrait_Label` = Rasgos, `StatsReport_WeaponTraits` = Rasgos del arma. **es splits like ja/ko do**: `Stat_Thing_PersonaWeaponTrait_Label` = *Características* is the Royalty **persona**-weapon word and belongs to PersonaWeaponsUnbound, not here. Core's pawn-trait `<Traits>` is also Rasgos, so es shares the pawn word (like de/ja, unlike ru) |
+| trait (weapon) | rasgo / rasgos (standalone: Rasgos del arma) | característica | Odyssey `WeaponTraits` = Rasgos, `Stat_ThingUniqueWeaponTrait_Label` = Rasgos, `StatsReport_WeaponTraits` = Rasgos del arma. **es splits like ja/ko do**: `Stat_Thing_PersonaWeaponTrait_Label` = *Características* is the Royalty **persona**-weapon word and belongs to PersonaWeaponsUnbound, not here. Core's pawn-trait `<Traits>` is also Rasgos, so es shares the pawn word (like ja, unlike ru) |
 | unique weapon | arma única | arma exclusiva | Odyssey `UniqueWeapon` = Arma única |
 
 ## UWU domain vocabulary
@@ -34,7 +34,7 @@ Unique Weapons Unbound.
 | armor penetration / damage | Penetración de blindaje / Daño | | Core `ArmorPenetration`, `Damage` |
 | ignores accuracy penalties | ignora las penalizaciones de precisión | | Odyssey `AimAssistance.description` — reuse verbatim |
 | Traders will pay more / less for it. | Los comerciantes pagarán más por ella. / Los comerciantes pagarán menos por ella. | | Odyssey `GoldInlay` / `Ugly` descs — reuse verbatim (feminine `ella`, agreeing with *arma*) |
-| inlay / grip / ornamental / lightweight / cumbersome / ugly | incrustación / empuñadura / ornamental / ligero / torpe / feo | | Odyssey trait labels. **es has a real noun for inlay** (incrustación de oro / de jade), unlike de which only has adjectives |
+| inlay / grip / ornamental / lightweight / cumbersome / ugly | incrustación / empuñadura / ornamental / ligero / torpe / feo | | Odyssey trait labels. **es has a real noun for inlay** (incrustación de oro / de jade) |
 | tox / incendiary / EMP rounds | balas tóxicas / balas incendiarias / balas PEM | balas EMP | Odyssey `ToxRounds`, `IncendiaryRounds`, `EMPRounds` |
 | EMP (the acronym) | **PEM** | EMP | `EMP.label` = PEM — es localizes the acronym itself. High-frequency trap |
 | cut / stab (**DamageDef** label) | corte / apuñalamiento | herida, corte profundo | Core DamageDefs; the `labelNoun`s are `un corte` / `una puñalada`, a different field |
@@ -66,8 +66,7 @@ authoritative.
 `subject_def`.** All 90 vanilla es research entries carry it — the "of the X"
 form with article, gendered to the head noun: `subject->herrería` /
 `subject_def->de la herrería`, `maquinado` / `del maquinado`, `mesas de
-ensamblado…` / `de los bancos de ensamblado…`. This is the es analogue of
-German's 13-symbol case paradigm, and exactly why the cross-language lesson
+ensamblado…` / `de los bancos de ensamblado…`. This is exactly why the cross-language lesson
 in `l10n/lessons.md` says to diff the target language's entry for the *same
 def* before translating.
 
@@ -78,7 +77,7 @@ Two further es-specific facts about that field:
   alta tecnología`. Never `forjando`.
 - `subject_story` is a subject-less **third-person preterite** clause (`se estableció
   en una aldea medieval y dominó …`, `construyó en secreto un arsenal …`), which
-  happens to match the English shape — unlike de (verb-final), ko (polite 했습니다)
+  happens to match the English shape — unlike ko (polite 했습니다)
   or ja (plain した).
 
 `subject_def` currently has **no consumer**: the only rulepack referencing the
@@ -96,11 +95,11 @@ fabricación de armas únicas** (vanilla lowercase stem + "de armas únicas"), w
 **Secuencial / Barrido / Exhaustivo**; haul plan **plan de transporte** and section
 header **Transporte de ingredientes**; net refund/cost **Reembolso neto / Coste
 neto** (vanilla es has **no** word for refund at all — `reembolso` and `devolución`
-are both 0 hits, matching de/ko/zh); texture tab **Textura** (Material is taken —
+are both 0 hits, matching ko/zh); texture tab **Textura** (Material is taken —
 it is `Stat_Stuff_Name`); vanilla-behavior suffix **(juego base)** and the matching
 prose "en el juego base" (`juego base` is 0 hits in vanilla, but `vanilla` is 1, so
 neither is established); progression header **Progreso**; gizmo button **botón de
 orden**; "must disarm from hostile" **Hay que quitarle el arma a un hostil** (see
 the `desarmar` landmine in `l10n/languages/Spanish.md`); **Flarestriker** and
 **Akimbo** kept in Latin script (neither is a vanilla trait); flare launcher
-**lanzabengalas**; weapon def **def del arma** (kept Latin, as ja, zh, ko and de do).
+**lanzabengalas**; weapon def **def del arma** (kept Latin, as ja, zh and ko do).

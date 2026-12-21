@@ -8,7 +8,7 @@
        Material terms below are all vanilla pt-BR labels, several of which are
        counterintuitive and were checked individually: Plasteel = "plastiaço"
        (not plastaço), Chemfuel = "combustível químico" (pt-BR is literal here,
-       where es coined "biocombustible" and de "Sprit"), MedicineHerbal =
+       where es coined "biocombustible"), MedicineHerbal =
        "medicina natural" (not "ervas medicinais"), Leather_Bird = "pele de
        pássaro", ChunkSlagSteel = "pedaço de escória de aço", EMP = "PEM",
        HemogenPack = "pacote de hemogênio". "market value" is the StatDef sense,
@@ -346,7 +346,7 @@
   <!-- ===== Late-running rules ===== -->
 
   <!-- pt-BR has a real noun for inlay (GoldInlay = "incrustação de ouro"),
-       unlike de and fr which only have adjectives. -->
+       unlike fr, which only has adjectives. -->
   <!-- EN: inlay component removal -->
   <UWU_Inlay.label>remoção de componentes para a incrustação</UWU_Inlay.label>
   <!-- EN: Removes industrial and spacer components from the cost. Inlays are purely cosmetic modifications that require only raw materials, not complex parts. -->

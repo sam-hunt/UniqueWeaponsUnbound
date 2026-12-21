@@ -1,7 +1,7 @@
 ---
 name: translate
 description: Generate, update, or audit mod localization (Keyed + DefInjected) for a target language, grounded in vanilla RimWorld terminology. Use when asked to add a language, update translations, or check translation freshness.
-argument-hint: "[language, e.g. German | update | check]"
+argument-hint: "[language, e.g. French | update | check]"
 ---
 
 # Translate
