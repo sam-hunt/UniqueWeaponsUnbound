@@ -53,8 +53,12 @@
     <RimWorldInstalled Condition="Exists('$(RimWorldPath)/Mods')">true</RimWorldInstalled>
   </PropertyGroup>
 
+  <!-- Compile-only: the runtime 0Harmony.dll is the Harmony mod's own copy. Pinned to the
+       exact build the Steam Workshop's Harmony mod ships for this game version, so compile
+       time and run time agree; re-pin when that mod updates. The build is the version
+       inside that mod's 1.6/Assemblies/0Harmony.dll (Workshop item 2009463077). -->
   <ItemGroup>
-    <PackageReference Include="Lib.Harmony" Version="2.3.*">
+    <PackageReference Include="Lib.Harmony" Version="2.4.3">
       <ExcludeAssets>runtime</ExcludeAssets>
     </PackageReference>
   </ItemGroup>
