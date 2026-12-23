@@ -8,7 +8,7 @@
        UI labels spelled out in prose; injected placeholders take ASCII "{0}"
        instead, matching vanilla, which never wraps a placeholder in guillemets.
        Settings prose is formal vous with vous-imperatives (Vous pouvez 41 / Tu
-       peux 0) — the opposite of the es convention.
+       peux 0) — the opposite of the de and es conventions.
 
        LanguageWorker_French overrides PostProcessed and rewrites finished strings:
        "de/le/la/ce/ne/que + vowel" become elided ("de arme" -> "d'arme"), "de les"
@@ -201,7 +201,7 @@
   <UWU_AdmiringWork>admire son travail.</UWU_AdmiringWork>
   <!-- The interruption family below leads with "Personnalisation", which is
        invariably feminine, so the participle agrees with it instead of with the
-       injected weapon label — the same restructure the es pass needed. -->
+       injected weapon label — the same restructure the de and es passes needed. -->
   <!-- EN: {0} customization interrupted: ingredients were lost before {1} could be added. -->
   <UWU_IngredientShortfall>Personnalisation de {0} interrompue : des ingrédients ont été perdus avant l'ajout de {1}.</UWU_IngredientShortfall>
   <!-- EN: {0} customization interrupted: the workbench is no longer available. -->

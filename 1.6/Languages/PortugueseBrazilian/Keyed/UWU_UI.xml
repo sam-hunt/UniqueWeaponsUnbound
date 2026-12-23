@@ -118,7 +118,7 @@
   <UWU_WeaponColors>Cores da arma</UWU_WeaponColors>
   <!-- EN: Ideology colors -->
   <UWU_IdeologyColors>Cores da Ideologia</UWU_IdeologyColors>
-  <!-- Structure.label is singular in pt-BR (as in fr; es pluralizes it). -->
+  <!-- Structure.label is singular in pt-BR (as in fr; de and es pluralize it). -->
   <!-- EN: Structure colors -->
   <UWU_StructureColors>Cores de estrutura</UWU_StructureColors>
 

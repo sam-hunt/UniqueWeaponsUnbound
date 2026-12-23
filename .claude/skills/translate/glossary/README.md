@@ -1,21 +1,21 @@
 # Glossary — UWU-specific terminology
 
 These per-language files (`Russian.md`, `Japanese.md`, `ChineseSimplified.md`,
-`Korean.md`, `Spanish.md`, `French.md`, `PortugueseBrazilian.md`)
+`Korean.md`, `German.md`, `Spanish.md`, `French.md`, `PortugueseBrazilian.md`)
 hold everything about a language's translation that is specific to Unique
 Weapons Unbound: the weapon-trait-word-per-DLC lookup result, mod-coined
 terms (haul planner modes, net refund/cost, texture tab, the localized
 Workshop title, and the like), UWU's def-to-vanilla-template reuse notes,
 `traitAdjectives`/namer-grammar decisions, and worked phrasing for UWU's own
 `DefInjected` entries (e.g. the `RulePackDef` research `generalRules`
-case/gender-paradigm reshaping forced by Spanish/French for UWU's
+case/gender-paradigm reshaping forced by German/Spanish/French for UWU's
 three research defs).
 
 Family-shared, mod-independent findings — `LanguageWorker` mechanics, style
 and corpus rules, vanilla-grounded common vocabulary (trader, settlement,
 goodwill, quality tiers, and so on), and the *general* `RulePackDef`/
 `traitAdjectives` grammar techniques (which part of speech a namer field
-needs, how Spanish and French each solve name-grammar gender) — live
+needs, how German/Spanish/French each solve name-grammar gender) — live
 upstream in the `l10n/` submodule at `l10n/languages/<Language>.md` and
 `l10n/lessons.md` (canonical checkout: `~/dev/rimworld-l10n`), since they
 apply to any mod in the family that ships `RulePackDef`s or generates names,

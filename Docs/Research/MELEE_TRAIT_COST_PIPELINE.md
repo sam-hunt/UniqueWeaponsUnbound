@@ -122,7 +122,7 @@ melee weapons, not just UMW's.
 (`Source/1.6/Utilities/TraitCostUtility.cs:208`), and `WeaponTraitDef.label` is
 `[MustTranslate]`. UMW ships `DefInjected/WeaponTraitDef/` for eight languages (all
 but English) and Ludeon translates the Odyssey and Royalty traits in every official
-language pack (verified inside the French tar), so **on any non-English
+language pack (verified inside the French/German tars), so **on any non-English
 install every keyword rule stops matching** and all traits fall back to plain recipe
 cost — for vanilla weapons too, not just UMW's.
 
@@ -485,7 +485,7 @@ The draft's diagnosis stands. Corrections and new load-bearing facts:
   retroactively reprices refunds; conversely, per-save gating of costs has no
   mechanism to attach to.
 - **V3 — Ludeon translates WeaponTraitDef labels in every official language pack**
-  (verified in the Odyssey/Royalty French tars). F1 is live for all
+  (verified in Odyssey/Royalty French and German tars). F1 is live for all
   non-English players on vanilla content, independent of UMW.
 - **V4 — `labelKeywords` is DefInjected-injectable today.** Decompiled
   `Verse.DefInjectionPackage`: `[MustTranslate]` never gates injection (only

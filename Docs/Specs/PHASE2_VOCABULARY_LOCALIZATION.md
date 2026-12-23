@@ -84,9 +84,9 @@ inlay/grip unchanged) gets its `description` re-checked against actual
 behavior. Player-facing language: vanilla idiom, direct and honest, never
 overclaim.
 
-### 7. Keyword translations for the shipped languages
+### 7. Keyword translations for the eight shipped languages
 
-Using the `translate` skill, per language (ChineseSimplified, French,
+Using the `translate` skill, per language (ChineseSimplified, French, German,
 Japanese, Korean, PortugueseBrazilian, Russian, Spanish):
 
 - Add whole-list `labelKeywords` injections under
