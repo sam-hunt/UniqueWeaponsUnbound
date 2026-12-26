@@ -125,6 +125,7 @@ namespace UniqueWeaponsUnbound
             }
 
             comp.AddTrait(trait);
+            comp.TraitsListForReading.SortBy(trait => (trait.LabelCap.ToString(), trait.defName));
 
             InvalidateTraitCaches(weapon, comp);
 
